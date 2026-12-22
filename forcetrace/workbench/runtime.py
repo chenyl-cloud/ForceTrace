@@ -16,8 +16,8 @@ from ..profiles import CURRENT
 from ..rules import Rules
 from ..session import Session
 from ..storage import CHANNELS, Development
-from ..verifier import Rejected, check_policy_claims
 from . import DEMO_HASH, FORMAL_HASH, HOME, VERSION
+from .policy_answers import PolicyPlanner
 
 POLICY = {
     **CURRENT.cards["policy"],
@@ -122,24 +122,17 @@ def ask(session, question, backend=None, on_action=None):
     backend = backend or Rules()
     if isinstance(session.store, LocalStore) and type(backend) is not Rules:
         raise ValueError("Imported data must stay offline")
+    checked = PolicyPlanner(backend, session)
     with TemporaryDirectory(prefix="forcetrace-turn-") as tmp:
         result = run(
             session,
-            backend,
+            checked,
             question,
             directory=Path(tmp),
             task_id="workbench",
             on_action=on_action,
         )
     r, turn = result.record, result.turn
-    # A revised card is a distinct Profile. Enforce the current verifier's stricter
-    # identity-specific threshold checks as well, without touching the frozen code.
-    if result.answer and any(c["data"]["topic"] == "policy" for c in turn.cards):
-        try:
-            check_policy_claims(result.answer, CURRENT)
-        except Rejected:
-            r.update(answer=None, status="verification_failed")
-            r["drafts"][-1]["valid"] = False
     if not result.answer or result.answer["kind"] == "error":
         session.current = None
     return {
@@ -196,7 +189,7 @@ def ask(session, question, backend=None, on_action=None):
             }
             for call in r["calls"]
         ],
-        "drafts": [d["valid"] for d in r["drafts"]],
+        "drafts": [False] * checked.rejections + [d["valid"] for d in r["drafts"]],
         "windows": [observation(w) for w in turn.windows] if session.current else [],
         "cards": [{"id": c["evidence_id"], **c["data"]} for c in turn.cards]
         if session.current

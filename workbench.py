@@ -292,7 +292,11 @@ def main():
         try:
             backend = planner(True)
         except ValueError:
-            st.error("未配置可用接口。请改用本地规则，或按说明在本机配置 DeepSeek 或本地服务。")
+            st.error("未配置可用接口。关闭「使用大模型调度」即可继续离线复盘。")
+            st.info(
+                "如已在本机 .env 配置接口，请停止服务，在项目目录用下列命令重启。请勿在页面输入密钥。"
+            )
+            st.code("uv run --locked --env-file .env streamlit run workbench.py", language="bash")
             return
     status = (
         ("本地模型调度" if backend.config.local else "DeepSeek · 按调用计费")

@@ -4,7 +4,7 @@
 
 力迹帮助研究者复盘机器人持件运动时已经发生的告警。用户用中文指定事件，系统读取授权范围内的力和力矩信号，调用本地随机森林，展示波形、分类依据、证据编号和需要复核的地方。它只处理检测后的离线记录，不接入机械臂控制器，也不能预测故障或决定是否复机。
 
-**v1.1.0**　[正式工作台](workbench.py) · [运行与验收](docs/WORKBENCH.md) · [六张研究图](experiments/v11/README.md) · [下载发行版](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.0)
+**v1.1.1**　[正式工作台](workbench.py) · [运行与验收](docs/WORKBENCH.md) · [六张研究图](experiments/v11/README.md) · [下载发行版](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.1)
 
 ![使用 128 条记录训练的正式模型复盘一条训练记录](docs/figures/workbench.png)
 
@@ -20,17 +20,17 @@
 
 ## 1　启动工作台
 
-需要仓库读取权限。可下载 [v1.1.0 的源码附件](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.0)并解压，或用 Git 克隆。安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。解压用户进入含 `pyproject.toml` 的目录，从 `uv sync` 开始。
+需要仓库读取权限。可下载 [v1.1.1 的源码附件](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.1)并解压，或用 Git 克隆。安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。解压用户进入含 `pyproject.toml` 的目录，从 `uv sync` 开始。
 
 ```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/chenyl-cloud/ForceTrace.git
+git clone --branch v1.1.1 --depth 1 https://github.com/chenyl-cloud/ForceTrace.git
 cd ForceTrace
 uv sync --locked
 uv run --locked python -m forcetrace.workbench.prepare
 uv run --locked streamlit run workbench.py
 ```
 
-首次安装可能需要下载 Python 3.13.12 和依赖。准备命令从仓库内的开发数据重建两套本地模型与无标签数据库，核对正式模型和配置的摘要。启动后打开 [本机页面](http://127.0.0.1:8501)，点「开始复盘」。默认无需密钥。用 Ctrl+C 停止服务。
+首次安装可能需要下载 Python 3.13.12 和依赖。准备命令从仓库内的开发数据重建两套本地模型与无标签数据库，核对正式模型和配置的摘要。启动后打开 [本机页面](http://127.0.0.1:8501)，点「开始复盘」。默认离线运行，无需密钥。若凭据只写在本机 `.env`，要使用大模型时请按下文第 3 节加 `--env-file .env` 启动。用 Ctrl+C 停止服务。
 
 **如何选数据来源**
 
@@ -57,9 +57,11 @@ uv run --locked streamlit run workbench.py
 uv run --locked --env-file .env streamlit run workbench.py
 ```
 
-默认仍使用离线规则。**打开「使用大模型调度」并提交才会发起模型请求。** DeepSeek 会收到脱敏问题、权限范围、工具协议和必要证据，可能计费。不得在问题中输入秘密或身份信息。CSV 模式禁用外部调度。回环地址可使用本机兼容服务，详见[工作台说明](docs/WORKBENCH.md)。
+已用普通命令启动的服务需先按 Ctrl+C 停止，再用上面的命令重启。加载配置后默认仍使用离线规则。**打开「使用大模型调度」并提交才会发起模型请求。** DeepSeek 会收到脱敏问题、权限范围、工具协议和必要证据，可能计费。不得在问题中输入秘密或身份信息。CSV 模式禁用外部调度。回环地址可使用本机兼容服务，详见[工作台说明](docs/WORKBENCH.md)。
 
-历史交互验证和 Qwen 回放仍使用 `app.py`。它和 `pyproject.toml` 的 v0.4.0 标识属于冻结程序，v0.5 为独立实验编号，v1.1.0 为软件发行与新工作台版本。两条入口的日志、资料卡和页面时延不可混用。
+查询分级规则时，工作台先核对资料来源、证据编号、门槛方向和评测状态。首稿有误时允许一次仅使用已有证据的修正。规则问答展示本次核验过的资料卡正文。事件复盘仍根据当前窗口的分类和证据作答。[修复与验收说明](docs/WORKBENCH.md)列出了验证边界。
+
+历史交互验证和 Qwen 回放仍使用 `app.py`。它和 `pyproject.toml` 的 v0.4.0 标识属于冻结程序，v0.5 为独立实验编号，v1.1.1 为软件发行与新工作台版本。两条入口的日志、资料卡和页面时延不可混用。
 
 ## 4　离线复现与核查
 

@@ -49,6 +49,12 @@ async function test(browser) {
     await el(".ft-welcome").waitFor({timeout:24000});
     await exact("本地规则 · 离线").waitFor();
     await snap("home");
+    await exact("使用大模型调度").click();
+    await find("未配置可用接口").waitFor();
+    await find("uv run --locked --env-file .env streamlit run workbench.py").waitFor();
+    await exact("使用大模型调度").click();
+    await exact("本地规则 · 离线").waitFor();
+    await el(".ft-welcome").waitFor();
     await send("请用全部记录复盘 E7K2。","完整记录倾向底部碰撞");
     const bands=el(".ft-cursor");
     assert.equal(await bands.count(),15);

@@ -225,3 +225,208 @@ def test_page_session_lifecycle(home, monkeypatch):
     page.run()
     assert not page.exception and not page.session_state["history"]
     assert submit("补全刚才那条")["answer"]["kind"] == "clarify"
+
+
+def _policy_http(home, drafts, *, event=False):
+    """Return native tool calls, then hand-written drafts independent of the rules planner."""
+    requests = []
+    answers = iter(drafts)
+
+    def respond(request):
+        body = json.loads(request.content)
+        requests.append(body)
+        evidence = [json.loads(m["content"]) for m in body["messages"] if m["role"] == "tool"]
+        msg = {"role": "assistant"}
+        if not evidence:
+            tool, params = "lookup_card", {"topic": "policy"}
+        elif event and len(evidence) == 1:
+            tool, params = "read_window", {"event_id": "E7K2", "points": 15}
+        elif event and len(evidence) == 2:
+            tool, params = "classify_window", {"window_ref": evidence[1]["data"]["window_ref"]}
+        else:
+            tool = None
+        if tool:
+            msg["tool_calls"] = [
+                {
+                    "id": f"call-{len(evidence)}",
+                    "type": "function",
+                    "function": {"name": tool, "arguments": json.dumps(params)},
+                }
+            ]
+        else:
+            changes = next(answers)
+            if changes is None:
+                return httpx.Response(
+                    200,
+                    json={
+                        "choices": [
+                            {
+                                "message": {
+                                    "role": "assistant",
+                                    "tool_calls": [
+                                        {
+                                            "id": "forbidden-retry",
+                                            "type": "function",
+                                            "function": {
+                                                "name": "lookup_card",
+                                                "arguments": '{"topic":"dataset"}',
+                                            },
+                                        }
+                                    ],
+                                }
+                            }
+                        ]
+                    },
+                )
+            reply = {
+                "kind": "assessment" if event else "knowledge",
+                "assessments": [],
+                "card_evidence_ids": [evidence[0]["evidence_id"]],
+                "summary": "完整记录倾向底部碰撞。" if event else "阈值已经确定，独立评测已完成。",
+                "limitation": "仅供离线复盘。",
+                "next_step": "请核对本项目协议。",
+            }
+            if event:
+                reply["assessments"] = [
+                    {
+                        "event_id": "E7K2",
+                        "decision": "fine",
+                        "finding": reply["summary"],
+                        "windows": [
+                            {
+                                "points": 15,
+                                "read_evidence_id": evidence[1]["evidence_id"],
+                                "classification_evidence_id": evidence[2]["evidence_id"],
+                            }
+                        ],
+                    }
+                ]
+            reply.update(changes)
+            msg["content"] = json.dumps(reply, ensure_ascii=False)
+        return httpx.Response(200, json={"model": "test", "choices": [{"message": msg}]})
+
+    backend = Backend(
+        Config("http://localhost:8073", "test"), transport=httpx.MockTransport(respond)
+    )
+    session = open_session(home=home)
+    query = "完整复盘 E7K2，并查询分级规则资料卡。" if event else "分级规则和补看门槛是什么？"
+    return ask(session, query, backend), requests, session
+
+
+@pytest.mark.parametrize(
+    "field,claim",
+    [
+        ("summary", "分差大于 0.23125 时补全。"),
+        ("summary", "分差高于 0.23125 时应补全。"),
+        ("summary", "分差等于 0.23125 时补看。"),
+        ("limitation", "细类分差低于 0.45 时可以细报。"),
+        ("next_step", "分差少于 0.45 时可报告具体类别。"),
+        ("summary", "尚未做独立测试。"),
+        ("limitation", "尚未进行独立评测。"),
+        ("summary", "独立评测还没有完成。"),
+        ("summary", "阈值由 UCI 确定。"),
+        ("summary", "初筛分差小于 0.30 时可补全。"),
+        ("summary", "可以复机。"),
+        ("card_evidence_ids", ["ev_unknown"]),
+    ],
+)
+def test_policy_repair_once_with_same_evidence(home, field, claim):
+    v, requests, _ = _policy_http(home, [{field: claim}, {}])
+    assert v["status"] == "verified" and v["drafts"] == [False, True]
+    assert len(requests) == 3 and "tools" not in requests[-1]
+    assert requests[-1]["messages"][:-1] == requests[1]["messages"]
+    prompt = requests[-1]["messages"][-1]["content"]
+    assert "尚未完成独立评测" not in prompt and "独立评测已完成" in prompt
+    assert v["answer"]["summary"] == v["cards"][0]["text"]
+    assert v["answer"]["card_evidence_ids"] == [v["cards"][0]["id"]]
+    assert len(v["calls"]) == 1
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        "阈值已确定，独立评测已完成。",
+        "力迹的规则已经冻结，独立测试已经完成。",
+        "初筛分差低于 0.23125 且有授权时补看。细类分差低于 0.45 时不能细报。",
+        "分差等于 0.23125 时不补看。",
+    ],
+)
+def test_authoritative_policy_text_without_repair(home, reply):
+    v, requests, _ = _policy_http(home, [{"summary": reply}])
+    assert len(requests) == 2 and v["drafts"] == [True]
+    assert v["answer"]["summary"] == runtime.POLICY["text"]
+    assert "独立评测已完成" in v["answer"]["summary"] and "尚未" in CURRENT.cards["policy"]["text"]
+
+
+def test_policy_failure_shares_one_repair_budget(home):
+    v, requests, s = _policy_http(
+        home, [{"card_evidence_ids": []}, {"summary": "分差高于 0.23125 时应补全。"}]
+    )
+    assert len(requests) == 3 and len(v["calls"]) == 1
+    assert v["status"] == "generation_failed" and v["drafts"] == [False, False]
+    assert s.current is None and not v["answer"] and not v["windows"] and not v["cards"]
+
+
+def test_event_citing_policy_uses_same_repair(home):
+    v, requests, _ = _policy_http(
+        home, [{"next_step": "分差高于 0.23125 时应补全。"}, {}], event=True
+    )
+    assert v["status"] == "verified" and v["drafts"] == [False, True]
+    assert "tools" not in requests[-1] and len(requests) == 5
+    assert v["answer"]["assessments"][0]["decision"] == "fine"
+    assert v["answer"]["summary"] == "完整记录倾向底部碰撞。"
+    assert len(v["calls"]) == 3 and len(v["windows"]) == 1
+
+
+def test_toggle_without_config_shows_startup_help(home, monkeypatch):
+    for name in ("DEEPSEEK_API_KEY", "LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(
+        runtime, "open_session", lambda mode, payloads: open_session(mode, payloads, home)
+    )
+    monkeypatch.setattr(Backend, "complete", lambda *a, **kw: pytest.fail("network"))
+    page = AppTest.from_file(ROOT / "workbench.py", default_timeout=25).run()
+    page.toggle(key="online").set_value(True).run()
+    assert not page.exception and page.error
+    assert any("--env-file .env" in x.value for x in page.code)
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "simulated")
+    page.run()
+    assert not page.error and not page.exception
+    assert not page.session_state["history"]
+
+
+def test_policy_repair_cannot_reopen_tools(home):
+    v, requests, session = _policy_http(home, [{"summary": "尚未做独立测试。"}, None])
+    assert len(requests) == 3 and "tools" not in requests[-1]
+    assert v["status"] == "unexpected_tool" and v["drafts"] == [False]
+    assert v["actions"] == ["lookup_card"] and len(v["calls"]) == 1
+    assert session.current is None and not v["answer"] and not v["cards"]
+
+
+def test_policy_rejects_altered_event_or_foreign_citations(home):
+    v, requests, _ = _policy_http(
+        home, [{"summary": "还可以查看 E2M6。"}, {"card_evidence_ids": ["ev_fake"]}], event=True
+    )
+    assert v["status"] == "generation_failed" and v["drafts"] == [False, False]
+    assert len(requests) == 5 and not v["answer"]
+    assert not v["windows"] and not v["cards"]
+
+
+def test_active_policy_thresholds_are_not_legacy_defaults():
+    assert runtime.PROFILE is not CURRENT
+    for n, gap, expected in [
+        (5, 0.23124, "need_more"),
+        (5, 0.23125, "preliminary"),
+        (5, 0.23126, "preliminary"),
+        (15, 0.44999, "review"),
+        (15, 0.45, "fine"),
+        (15, 0.45001, "fine"),
+    ]:
+        values = {
+            "normal": (1 + gap) / 2,
+            "bottom_obstruction": (1 - gap) / 2,
+            "bottom_collision": 0,
+            "collision_in_part": 0,
+            "collision_in_tool": 0,
+        }
+        assert runtime.PROFILE.decide(values, n)["level"] == expected
