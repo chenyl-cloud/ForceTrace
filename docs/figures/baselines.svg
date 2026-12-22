@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img">
+<title>不同观测窗口下的分类表现</title><desc>128 条开发记录 · 固定五折合并 Macro-F1 · 两组森林均未加权</desc>
+<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="540.00" rx="0" fill="#fbfcff"/>
+<rect x="42.00" y="34.00" width="5.00" height="52.00" rx="0" fill="#205be5"/>
+<text x="63.00" y="54.00" text-anchor="start" fill="#122944" font-weight="700" font-size="25">不同观测窗口下的分类表现</text>
+<text x="63.00" y="85.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">128 条开发记录 · 固定五折合并 Macro-F1 · 两组森林均未加权</text>
+<text x="955.00" y="53.00" text-anchor="end" fill="#205be5" font-weight="700" font-size="15">FT   /   02</text>
+<text x="200.00" y="130.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">0.0</text>
+<polyline points="200.00,141.00 200.00,459.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="350.00" y="130.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">0.2</text>
+<polyline points="350.00,141.00 350.00,459.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="500.00" y="130.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">0.4</text>
+<polyline points="500.00,141.00 500.00,459.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="650.00" y="130.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">0.6</text>
+<polyline points="650.00,141.00 650.00,459.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="800.00" y="130.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">0.8</text>
+<polyline points="800.00,141.00 800.00,459.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<circle cx="835.00" cy="126.00" r="6" fill="#205be5" stroke="#fff" stroke-width="1.3"/>
+<text x="846.00" y="131.00" text-anchor="start" fill="#205be5" font-weight="700" font-size="14">5 点</text>
+<circle cx="904.00" cy="126.00" r="6" fill="#007c75" stroke="#fff" stroke-width="1.3"/>
+<text x="915.00" y="131.00" text-anchor="start" fill="#007c75" font-weight="700" font-size="14">15 点</text>
+<text x="44.00" y="174.00" text-anchor="start" fill="#122944" font-weight="600" font-size="16">多数类</text>
+<rect x="200.00" y="154.00" width="65.85" height="12.00" rx="3" fill="#205be5"/>
+<text x="275.85" y="165.00" text-anchor="start" fill="#205be5" font-weight="600" font-size="14">0.088</text>
+<rect x="200.00" y="172.00" width="65.85" height="12.00" rx="3" fill="#007c75"/>
+<text x="275.85" y="183.00" text-anchor="start" fill="#007c75" font-weight="600" font-size="14">0.088</text>
+<text x="44.00" y="226.00" text-anchor="start" fill="#122944" font-weight="600" font-size="16">逻辑回归</text>
+<rect x="200.00" y="206.00" width="315.99" height="12.00" rx="3" fill="#205be5"/>
+<text x="525.99" y="217.00" text-anchor="start" fill="#205be5" font-weight="600" font-size="14">0.421</text>
+<rect x="200.00" y="224.00" width="428.23" height="12.00" rx="3" fill="#007c75"/>
+<text x="638.23" y="235.00" text-anchor="start" fill="#007c75" font-weight="600" font-size="14">0.571</text>
+<text x="44.00" y="278.00" text-anchor="start" fill="#122944" font-weight="600" font-size="16">CART</text>
+<rect x="200.00" y="258.00" width="413.67" height="12.00" rx="3" fill="#205be5"/>
+<text x="623.67" y="269.00" text-anchor="start" fill="#205be5" font-weight="600" font-size="14">0.552</text>
+<rect x="200.00" y="276.00" width="516.96" height="12.00" rx="3" fill="#007c75"/>
+<text x="726.96" y="287.00" text-anchor="start" fill="#007c75" font-weight="600" font-size="14">0.689</text>
+<text x="44.00" y="330.00" text-anchor="start" fill="#122944" font-weight="600" font-size="16">RBF SVM</text>
+<rect x="200.00" y="310.00" width="359.25" height="12.00" rx="3" fill="#205be5"/>
+<text x="569.25" y="321.00" text-anchor="start" fill="#205be5" font-weight="600" font-size="14">0.479</text>
+<rect x="200.00" y="328.00" width="407.85" height="12.00" rx="3" fill="#007c75"/>
+<text x="617.85" y="339.00" text-anchor="start" fill="#007c75" font-weight="600" font-size="14">0.544</text>
+<text x="44.00" y="382.00" text-anchor="start" fill="#122944" font-weight="600" font-size="16">森林 · 统计特征</text>
+<rect x="200.00" y="362.00" width="436.09" height="12.00" rx="3" fill="#205be5"/>
+<text x="646.09" y="373.00" text-anchor="start" fill="#205be5" font-weight="600" font-size="14">0.581</text>
+<rect x="200.00" y="380.00" width="552.56" height="12.00" rx="3" fill="#007c75"/>
+<text x="762.56" y="391.00" text-anchor="start" fill="#007c75" font-weight="600" font-size="14">0.737</text>
+<text x="44.00" y="434.00" text-anchor="start" fill="#122944" font-weight="600" font-size="16">森林 · 顺序读数</text>
+<rect x="200.00" y="414.00" width="464.31" height="12.00" rx="3" fill="#205be5"/>
+<text x="674.31" y="425.00" text-anchor="start" fill="#205be5" font-weight="600" font-size="14">0.619</text>
+<rect x="200.00" y="432.00" width="512.42" height="12.00" rx="3" fill="#007c75"/>
+<text x="722.42" y="443.00" text-anchor="start" fill="#007c75" font-weight="600" font-size="14">0.683</text>
+<polyline points="42.00,480.00 958.00,480.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="43.00" y="512.00" text-anchor="start" fill="#122944" font-weight="500" font-size="15">开发集补充对照。15 点正式模型使用加权森林，五折合并 Macro-F1 为 0.741。此图不用于重新选型。</text>
+</g></svg>

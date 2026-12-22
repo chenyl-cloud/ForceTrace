@@ -14,3 +14,6 @@ for check in selfcheck recheck research audit assessment; do
 done
 .venv/bin/python -m scripts.verify_refit
 .venv/bin/python -m forcetrace.prepare
+.venv/bin/python -m scripts.baselines
+.venv/bin/python -m scripts.figures
+.venv/bin/python -m forcetrace.workbench.prepare

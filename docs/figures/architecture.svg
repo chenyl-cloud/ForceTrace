@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img">
+<title>从告警记录到可核对的复盘</title><desc>每轮按用户授权读取一个或两个事件。分类器只接收当前可见的采样点。</desc>
+<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="540.00" rx="0" fill="#fbfcff"/>
+<rect x="42.00" y="34.00" width="5.00" height="52.00" rx="0" fill="#205be5"/>
+<text x="63.00" y="54.00" text-anchor="start" fill="#122944" font-weight="700" font-size="25">从告警记录到可核对的复盘</text>
+<text x="63.00" y="85.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">每轮按用户授权读取一个或两个事件。分类器只接收当前可见的采样点。</text>
+<text x="955.00" y="53.00" text-anchor="end" fill="#205be5" font-weight="700" font-size="15">FT   /   01</text>
+<rect x="44.00" y="123.00" width="236.00" height="119.00" rx="10" fill="#e7efff"/>
+<text x="63.00" y="152.00" text-anchor="start" fill="#205be5" font-weight="700" font-size="15">01   提问</text>
+<text x="63.00" y="188.00" text-anchor="start" fill="#122944" font-weight="700" font-size="19">事件与观察范围</text>
+<text x="63.00" y="217.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">本地规则 / 可选大模型</text>
+<rect x="382.00" y="123.00" width="236.00" height="119.00" rx="10" fill="#e7efff"/>
+<text x="401.00" y="152.00" text-anchor="start" fill="#205be5" font-weight="700" font-size="15">02   授权</text>
+<text x="401.00" y="188.00" text-anchor="start" fill="#122944" font-weight="700" font-size="19">检查本轮任务范围</text>
+<text x="401.00" y="217.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">事件、点数和分类权限</text>
+<rect x="720.00" y="123.00" width="236.00" height="119.00" rx="10" fill="#e7efff"/>
+<text x="739.00" y="152.00" text-anchor="start" fill="#205be5" font-weight="700" font-size="15">03   读取</text>
+<text x="739.00" y="188.00" text-anchor="start" fill="#122944" font-weight="700" font-size="19">查询记录或资料卡</text>
+<text x="739.00" y="217.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">SQLite 或会话内 CSV</text>
+<rect x="720.00" y="315.00" width="236.00" height="119.00" rx="10" fill="#e0f4ef"/>
+<text x="739.00" y="344.00" text-anchor="start" fill="#007c75" font-weight="700" font-size="15">04   分类</text>
+<text x="739.00" y="380.00" text-anchor="start" fill="#122944" font-weight="700" font-size="19">本地随机森林</text>
+<text x="739.00" y="409.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">5 点初筛 / 15 点全窗</text>
+<rect x="382.00" y="315.00" width="236.00" height="119.00" rx="10" fill="#e0f4ef"/>
+<text x="401.00" y="344.00" text-anchor="start" fill="#007c75" font-weight="700" font-size="15">05   核验</text>
+<text x="401.00" y="380.00" text-anchor="start" fill="#122944" font-weight="700" font-size="19">检查证据与报告粒度</text>
+<text x="401.00" y="409.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">细类、碰撞大类或复核</text>
+<rect x="44.00" y="315.00" width="236.00" height="119.00" rx="10" fill="#e0f4ef"/>
+<text x="63.00" y="344.00" text-anchor="start" fill="#007c75" font-weight="700" font-size="15">06   复盘</text>
+<text x="63.00" y="380.00" text-anchor="start" fill="#122944" font-weight="700" font-size="19">显示结论与依据</text>
+<text x="63.00" y="409.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">波形、得分、引用与轨迹</text>
+<polyline points="288.00,182.00 367.00,182.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="360.00,176.00 367.00,182.00 360.00,188.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="626.00,182.00 705.00,182.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="698.00,176.00 705.00,182.00 698.00,188.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="713.00,375.00 634.00,375.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="641.00,369.00 634.00,375.00 641.00,381.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="375.00,375.00 296.00,375.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="303.00,369.00 296.00,375.00 303.00,381.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="838.00,249.00 838.00,308.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="832.00,300.00 838.00,308.00 844.00,300.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<polyline points="725.00,249.00 725.00,278.00 500.00,278.00 500.00,308.00" stroke="#48617b" stroke-width="1.5" stroke-dasharray="4 4" fill="none" stroke-linejoin="round"/>
+<polyline points="494.00,300.00 500.00,308.00 506.00,300.00" stroke="#48617b" stroke-width="2" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="480.00" y="284.00" text-anchor="end" fill="#48617b" font-weight="500" font-size="15">资料问答与只读请求跳过分类</text>
+<polyline points="42.00,480.00 958.00,480.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="43.00" y="512.00" text-anchor="start" fill="#122944" font-weight="500" font-size="15">仅限检测后离线分析。新导入的 CSV 限本地使用。独立评测库与日常工作台分离。</text>
+</g></svg>

@@ -4,7 +4,9 @@
 
 力迹帮助研究者复盘机器人持件运动时已经发生的告警。用户用中文指定事件，系统读取授权范围内的力和力矩信号，调用本地随机森林，展示波形、分类依据、证据编号和需要复核的地方。它只处理检测后的离线记录，不接入机械臂控制器，也不能预测故障或决定是否复机。
 
-![力迹对比两条开发记录的观测、判断与复核建议](experiments/v04/comparison.png)
+**v1.1.0**　[正式工作台](workbench.py) · [运行与验收](docs/WORKBENCH.md) · [六张研究图](experiments/v11/README.md) · [下载发行版](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.0)
+
+![使用 128 条记录训练的正式模型复盘一条训练记录](docs/figures/workbench.png)
 
 ### 三个研究问题
 
@@ -16,56 +18,52 @@
 
 **证据边界**　33 条独立记录只评测过一次。重复问答不增加独立样本数。页面中的“已核验”表示通过程序检查，分类和文字解释仍可能有错。按发行范围调整，已抽出的 12 份回答未做人工语义评审，相关指标未评估。Windows 未实测。详见[协议与局限](experiments/v05/README.md)。
 
-## 1　运行离线演示
+## 1　启动工作台
 
-本仓库为私有项目，需具备读取权限。从 [v1.0.0](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.0.0) 下载并解压源码，或使用以下命令克隆。准备好 [Git](https://git-scm.com/downloads) 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。已解压时直接在含 `pyproject.toml` 的目录从 `uv sync` 开始。
+需要仓库读取权限。可下载 [v1.1.0 的源码附件](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.0)并解压，或用 Git 克隆。安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。解压用户进入含 `pyproject.toml` 的目录，从 `uv sync` 开始。
 
 ```sh
-git clone --branch v1.0.0 --depth 1 https://github.com/chenyl-cloud/ForceTrace.git
+git clone --branch v1.1.0 --depth 1 https://github.com/chenyl-cloud/ForceTrace.git
 cd ForceTrace
 uv sync --locked
-uv run --locked python -m forcetrace.prepare
-uv run --locked streamlit run app.py
+uv run --locked python -m forcetrace.workbench.prepare
+uv run --locked streamlit run workbench.py
 ```
 
-首次安装可能需要联网下载 Python 3.13.12 和锁定的依赖。演示在本机运行，默认无需密钥、独立显卡或大模型权重。打开 [127.0.0.1:8501](http://127.0.0.1:8501)，选择示例并点击「开始复盘」。若要停止服务，在终端按 Ctrl+C。
+首次安装可能需要下载 Python 3.13.12 和依赖。准备命令从仓库内的开发数据重建两套本地模型与无标签数据库，核对正式模型和配置的摘要。启动后打开 [本机页面](http://127.0.0.1:8501)，点「开始复盘」。默认无需密钥。用 Ctrl+C 停止服务。
 
-**版本与样本**　v1.0.0 是研究发行标签。应用保留 v0.4.0，在第 1 折之外的 102 条开发记录上训练，6 个演示事件均来自未参与该模型训练的第 1 折。v0.5 独立实验用全部 128 条开发记录重训。两个版本使用不同的训练数据，不能将页面上的演示结果当作独立评测结果。
+**如何选数据来源**
 
-## 2　试用开发事件
+| 侧栏选项 | 训练记录 | 可查看的记录 | 用途 |
+|---|---:|---|---|
+| 正式模型 · 训练内回放 | 128 | 128 条开发记录 | 默认入口。熟悉完整流程，不能据此估算准确率。 |
+| 正式模型 · 本地 CSV | 128 | 自己导入的 1 或 2 份六通道文件 | 仅使用本地规则，适合试用[合成文件](examples/workbench/synthetic.csv)。 |
+| 折外模型 · 六例演示 | 102 | 开发折 1 的六条记录 | 演示补看、降级与复核。模型选型用过这些折。 |
 
-1. 输入“快速初筛 E7K2”。先取 5 点，再追加 10 点。全窗首选底部碰撞，得分 0.69375。换为 E2M6 后停在前 5 点。
-2. 输入“先给 E6R5 前五点做初筛，等我确认”。收到结果后输入“补全刚才那条”。两扇窗口各自保留证据编号。
-3. 输入“对比 E4N8 与 E5T4 的完整记录”。前者只报碰撞倾向，后者需人工复核。继续问“刚才那条呢”应先得到澄清请求。
+## 2　亲自检查结果
 
-侧栏的 **v0.3 本地模型验证** 可单独演示补看规则。切换调度方式、模型验证或历史回放会清空当前会话。复盘页面中的后端毫秒数不含浏览器渲染。
+1. 默认模式下复盘 E7K2，再输入“只看 E7K2 前五点是否齐全，不用判断类别。”前五点 Fz 最低为 −222，第 15 点才降到 −406。只读时不会出现分类得分。
+2. 切到「折外模型 · 六例演示」。输入“先给 E6R5 前五点做初筛，等我确认。”再输入“补全刚才那条。”展开执行记录，第二次只新增 10 点。
+3. 选择「事件对比」，分别选 E4N8 和 E5T4。前者只报碰撞大类，后者转人工复核。再问“补全刚才那条。”会要求明确对象。
+4. 选择「研究结果」，查看模型对照、独立混淆矩阵、覆盖率与错误率、观测成本、任务通过与等待时间。结果来自历史归档和补充开发对照。
 
-另外两项为历史回放，保留 v0.2 及以前的模型输出。
+![折外模型对比两条记录](docs/figures/comparison.png)
 
-| 侧栏入口 | 可以核查的事实 |
-|---|---|
-| 完整复盘 · 15 点 | E7K2 的两幅图各显示 15 点。读取和分类各有证据号。开发模型倾向底部碰撞，首选得分 0.65625。 |
-| 仅查完整性 · 5 点 | 同一事件只读取 5 点，Fz 最小值为 −222。没有分类调用、类别或分数。 |
+## 3　可选的大模型调度
 
-回放使用 [本地 Qwen 的历史回答](docs/ACCEPTANCE.md)，通过本机开发工件复核对应窗口及已有预测。不会调用在线接口、写入新成绩或继承真实会话。用 Ctrl+C 停止页面。
+如需用 DeepSeek 处理内置记录，先检查本机是否已有 `.env`。仅在没有该文件时，从 [.env.example](.env.example) 复制一份，凭据只在本机填写。使用官方地址和配置中的模型，运行下列命令。
 
-## 3　真实模型联调
-
-仅由有调用权限的人员进行。首选 [DeepSeek 的 Chat Completions 接口](https://api-docs.deepseek.com/zh-cn/)。从 [.env.example](.env.example) **仅在本机没有 .env 时**复制一份到仓库根目录，命名为 `.env`。只在本机填写 `DEEPSEEK_API_KEY`，保持官方地址和 `deepseek-flash`。接口使用原生工具调用，关闭思考模式。不要把密钥放入仓库、聊天、截图或命令行参数。
-
-```text
-uv run --locked --env-file .env python -m forcetrace.smoke --case pages
-uv run --locked --env-file .env python -m forcetrace.smoke --case all --repeat 2
-uv run --locked --env-file .env streamlit run app.py
+```sh
+uv run --locked --env-file .env streamlit run workbench.py
 ```
 
-**前两条会发起计费请求。** 第一条通过 Streamlit AppTest 提交四个资料问题、一次完整性检查和一次全窗复盘。第二条在智能体入口执行两轮 D1 至 D6。只想试一个任务时，可把第一条的 `--case pages` 换成 `--case D3 --page`。第三条启动交互页面，输入“请用全部记录复盘 E7K2”或“只看 E7K2 前五点是否齐全，不用判断类别。”即可查看提议、执行、核验结果和脱敏轨迹。模型接收处理后的提问、授权范围、工具协议和证据摘要。只输入获准的开发内容。配置变化后重启页面并开始新会话。
+默认仍使用离线规则。**打开「使用大模型调度」并提交才会发起模型请求。** DeepSeek 会收到脱敏问题、权限范围、工具协议和必要证据，可能计费。不得在问题中输入秘密或身份信息。CSV 模式禁用外部调度。回环地址可使用本机兼容服务，详见[工作台说明](docs/WORKBENCH.md)。
 
-第三条命令加载配置后仍默认使用本地规则。**选择侧栏「在线模型」后提交才会请求 DeepSeek**，检查在线标识和模型名。页面与联调记录留在 `runs/development/`。超时或核验失败时保留现场，先看 `status`、`provider_calls`、`proposals`、`calls` 和 `drafts`。不要把完整目录上传。后端不会自动切换。可选的本机模型复现步骤和调用记录见 [开发验收](docs/ACCEPTANCE.md)。
+历史交互验证和 Qwen 回放仍使用 `app.py`。它和 `pyproject.toml` 的 v0.4.0 标识属于冻结程序，v0.5 为独立实验编号，v1.1.0 为软件发行与新工作台版本。两条入口的日志、资料卡和页面时延不可混用。
 
 ## 4　离线复现与核查
 
-在干净的发行目录运行 `sh scripts/verify_release.sh`。它按锁文件安装依赖、执行 Ruff 和 pytest、复核历史轨迹与实验归档、核对两套重训模型并准备演示数据。依赖已缓存时可加 `UV_OFFLINE=1`。验证不会调用在线服务，无需独立记录、密钥或私有评分文件。
+在 macOS 干净发行目录运行 `sh scripts/verify_release.sh`。它按锁文件安装依赖、执行 Ruff 和 pytest、复核历史轨迹与实验归档、核对两套重训模型并准备两代入口、复算补充对照及六张图。依赖已缓存时可加 `UV_OFFLINE=1`。验证不会调用在线服务，无需独立记录、密钥或私有评分文件。
 
 | 单项命令 | 检查内容 |
 |---|---|
@@ -76,6 +74,9 @@ uv run --locked --env-file .env streamlit run app.py
 | `uv run --locked python -m forcetrace.assessment` | 核对 v0.5 冻结文件、归档、分母和部分汇总，无法从脱敏材料重算全部逐条真值。 |
 | `uv run --locked python -m scripts.verify_refit` | 在临时目录只用 128 条开发记录重训，逐字节核对 v0.5 模型与配置摘要。不同平台的序列化字节可能有差异。 |
 | `uv run --locked python -m forcetrace.prepare` | 重建本地演示模型、无标签数据库和清单。重新准备前先结束正在使用数据库的会话。 |
+| `uv run --locked python -m forcetrace.workbench.prepare` | 为新入口单独构建 128 条和 102 条模型，保持历史应用独立。 |
+| `uv run --locked python -m scripts.baselines` | 在固定开发折上复算 12 组对照。 |
+| `uv run --locked python -m scripts.figures` | 从开发集结果与可分发评测摘要检查六张图。 |
 
 ## 5　研究资料索引
 

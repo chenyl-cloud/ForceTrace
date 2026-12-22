@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img">
+<title>细报覆盖率与条件错误率</title><desc>开发集 · 128 条完整窗口 · 只计报告细类的记录，未细报的记录不进入错误率分母</desc>
+<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="540.00" rx="0" fill="#fbfcff"/>
+<rect x="42.00" y="34.00" width="5.00" height="52.00" rx="0" fill="#205be5"/>
+<text x="63.00" y="54.00" text-anchor="start" fill="#122944" font-weight="700" font-size="25">细报覆盖率与条件错误率</text>
+<text x="63.00" y="85.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">开发集 · 128 条完整窗口 · 只计报告细类的记录，未细报的记录不进入错误率分母</text>
+<text x="955.00" y="53.00" text-anchor="end" fill="#205be5" font-weight="700" font-size="15">FT   /   05</text>
+<polyline points="95.00,144.00 95.00,424.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="95.00" y="448.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">0</text>
+<polyline points="261.00,144.00 261.00,424.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="261.00" y="448.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">20</text>
+<polyline points="427.00,144.00 427.00,424.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="427.00" y="448.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">40</text>
+<polyline points="593.00,144.00 593.00,424.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="593.00" y="448.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">60</text>
+<polyline points="759.00,144.00 759.00,424.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="759.00" y="448.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">80</text>
+<polyline points="925.00,144.00 925.00,424.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="925.00" y="448.00" text-anchor="middle" fill="#48617b" font-weight="400" font-size="14">100</text>
+<polyline points="95.00,424.00 925.00,424.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="78.00" y="429.00" text-anchor="end" fill="#48617b" font-weight="400" font-size="14">0</text>
+<polyline points="95.00,377.33 925.00,377.33" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="78.00" y="382.33" text-anchor="end" fill="#48617b" font-weight="400" font-size="14">5</text>
+<polyline points="95.00,330.67 925.00,330.67" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="78.00" y="335.67" text-anchor="end" fill="#48617b" font-weight="400" font-size="14">10</text>
+<polyline points="95.00,284.00 925.00,284.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="78.00" y="289.00" text-anchor="end" fill="#48617b" font-weight="400" font-size="14">15</text>
+<polyline points="95.00,237.33 925.00,237.33" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="78.00" y="242.33" text-anchor="end" fill="#48617b" font-weight="400" font-size="14">20</text>
+<polyline points="95.00,190.67 925.00,190.67" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="78.00" y="195.67" text-anchor="end" fill="#48617b" font-weight="400" font-size="14">25</text>
+<polyline points="95.00,144.00 925.00,144.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="78.00" y="149.00" text-anchor="end" fill="#48617b" font-weight="400" font-size="14">30</text>
+<text x="95.00" y="125.00" text-anchor="start" fill="#122944" font-weight="600" font-size="15">细报错误率 (%)</text>
+<text x="925.00" y="471.00" text-anchor="end" fill="#48617b" font-weight="500" font-size="15">细报覆盖率 (%)</text>
+<circle cx="429.00" cy="120.00" r="6" fill="#205be5" stroke="#fff" stroke-width="1.3"/>
+<text x="443.00" y="125.00" text-anchor="start" fill="#205be5" font-weight="600" font-size="15">B  仅按分差</text>
+<polyline points="101.48,424.00 114.45,424.00 120.94,424.00 127.42,424.00 140.39,424.00 153.36,424.00 166.33,424.00 172.81,424.00 179.30,424.00 185.78,424.00 192.27,424.00 198.75,424.00 211.72,424.00 218.20,424.00 224.69,424.00 237.66,424.00 257.11,424.00 263.59,424.00 276.56,424.00 283.05,424.00 289.53,424.00 296.02,424.00 302.50,424.00 308.98,424.00 321.95,424.00 328.44,398.07 334.92,398.77 341.41,399.44 347.89,400.07 354.38,400.67 360.86,378.47 373.83,380.59 380.31,381.58 386.80,382.52 393.28,383.42 399.77,384.28 406.25,385.11 412.73,385.90 419.22,386.67 425.70,387.40 432.19,388.10 438.67,371.17 464.61,374.88 471.09,375.72 477.58,376.54 484.06,377.33 490.55,378.10 497.03,378.84 503.52,364.74 510.00,365.67 516.48,352.21 522.97,353.29 529.45,340.42 535.94,341.65 542.42,342.84 548.91,344.00 555.39,345.13 561.88,333.26 568.36,334.50 587.81,313.47 594.30,314.91 600.78,304.34 607.27,305.86 620.23,285.73 633.20,289.06 639.69,290.67 646.17,292.24 652.66,293.77 665.62,296.73 685.08,290.67 691.56,292.12 698.05,293.53 704.53,294.92 711.02,296.28 743.44,274.67 749.92,276.15 769.38,262.46 782.34,256.70 801.80,252.75 814.77,247.42 827.73,234.03 834.22,227.51 840.70,221.10 853.67,216.59 873.13,206.22 886.09,202.14 892.58,196.36 905.55,192.53 912.03,186.96 925.00,183.38" stroke="#205be5" stroke-width="2.5" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<circle cx="582.00" cy="120.00" r="6" fill="#007c75" stroke="#fff" stroke-width="1.3"/>
+<text x="596.00" y="125.00" text-anchor="start" fill="#007c75" font-weight="600" font-size="15">C  限制细类</text>
+<polyline points="101.48,424.00 114.45,424.00 120.94,424.00 127.42,424.00 140.39,424.00 153.36,424.00 166.33,424.00 172.81,424.00 179.30,424.00 185.78,424.00 192.27,424.00 198.75,424.00 211.72,424.00 218.20,424.00 224.69,424.00 237.66,424.00 257.11,424.00 263.59,424.00 276.56,424.00 283.05,424.00 289.53,424.00 296.02,424.00 302.50,424.00 308.98,424.00 321.95,424.00 328.44,398.07 334.92,398.77 341.41,399.44 347.89,400.07 354.38,400.67 360.86,378.47 373.83,380.59 380.31,381.58 386.80,382.52 393.28,383.42 399.77,384.28 406.25,385.11 412.73,385.90 419.22,386.67 425.70,387.40 432.19,388.10 451.64,390.06 458.13,390.67 464.61,391.25 471.09,391.82 477.58,392.36 484.06,377.33 490.55,378.10 497.03,363.78 503.52,364.74 510.00,365.67 516.48,366.56 522.97,367.43 529.45,354.35 535.94,341.65 542.42,342.84 548.91,344.00 555.39,345.13 561.88,346.22 568.36,334.50 574.84,323.10 581.33,324.44 587.81,313.47" stroke="#007c75" stroke-width="2.5" stroke-dasharray="5 4" fill="none" stroke-linejoin="round"/>
+<circle cx="735.00" cy="120.00" r="6" fill="#b14818" stroke="#fff" stroke-width="1.3"/>
+<text x="749.00" y="125.00" text-anchor="start" fill="#b14818" font-weight="600" font-size="15">D  通用分级</text>
+<circle cx="425.70" cy="387.40" r="7" fill="#b14818" stroke="#fff" stroke-width="1.3"/>
+<circle cx="522.97" cy="353.29" r="7" fill="#b14818" stroke="#fff" stroke-width="1.3"/>
+<circle cx="568.36" cy="334.50" r="7" fill="#b14818" stroke="#fff" stroke-width="1.3"/>
+<circle cx="704.53" cy="294.92" r="7" fill="#b14818" stroke="#fff" stroke-width="1.3"/>
+<circle cx="782.34" cy="256.70" r="7" fill="#b14818" stroke="#fff" stroke-width="1.3"/>
+<polyline points="523.00,348.00 523.00,245.00 485.00,245.00" stroke="#b14818" stroke-width="1.8" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="477.00" y="250.00" text-anchor="end" fill="#b14818" font-weight="600" font-size="16">D  ·  66 条细报，5 条错误</text>
+<polyline points="42.00,480.00 958.00,480.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="43.00" y="512.00" text-anchor="start" fill="#122944" font-weight="500" font-size="15">橙点对应五个候选门槛。通用分级允许退到碰撞大类。强制首选参考为全覆盖，错误 33/128。</text>
+</g></svg>

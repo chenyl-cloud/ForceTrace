@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img">
+<title>完整窗口的五类混淆矩阵</title><desc>独立评测 · 15 点 · 真实类别按行，首选预测按列 · 正确 26 / 33 · Macro-F1 0.769</desc>
+<g font-family="Inter,Arial,PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif">
+<rect x="0.00" y="0.00" width="1000.00" height="540.00" rx="0" fill="#fbfcff"/>
+<rect x="42.00" y="34.00" width="5.00" height="52.00" rx="0" fill="#205be5"/>
+<text x="63.00" y="54.00" text-anchor="start" fill="#122944" font-weight="700" font-size="25">完整窗口的五类混淆矩阵</text>
+<text x="63.00" y="85.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">独立评测 · 15 点 · 真实类别按行，首选预测按列 · 正确 26 / 33 · Macro-F1 0.769</text>
+<text x="955.00" y="53.00" text-anchor="end" fill="#205be5" font-weight="700" font-size="15">FT   /   03</text>
+<text x="245.00" y="139.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="16">底部碰撞</text>
+<text x="371.00" y="139.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="16">底部阻挡</text>
+<text x="497.00" y="139.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="16">工件碰撞</text>
+<text x="623.00" y="139.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="16">工具端碰撞</text>
+<text x="749.00" y="139.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="16">正常</text>
+<text x="875.00" y="139.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="16">召回</text>
+<text x="44.00" y="139.00" text-anchor="start" fill="#48617b" font-weight="400" font-size="15">真实类别</text>
+<text x="44.00" y="190.00" text-anchor="start" fill="#122944" font-weight="600" font-size="17">底部碰撞</text>
+<rect x="185.00" y="155.00" width="120.00" height="55.00" rx="6" fill="#205be5"/>
+<text x="245.00" y="190.00" text-anchor="middle" fill="white" font-weight="600" font-size="20">6</text>
+<rect x="311.00" y="155.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="371.00" y="190.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="437.00" y="155.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="497.00" y="190.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="563.00" y="155.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="623.00" y="190.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="689.00" y="155.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="749.00" y="190.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<text x="875.00" y="190.00" text-anchor="middle" fill="#48617b" font-weight="600" font-size="17">6/6</text>
+<text x="44.00" y="251.00" text-anchor="start" fill="#122944" font-weight="600" font-size="17">底部阻挡</text>
+<rect x="185.00" y="216.00" width="120.00" height="55.00" rx="6" fill="#ffe5d9"/>
+<text x="245.00" y="251.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="20">1</text>
+<rect x="311.00" y="216.00" width="120.00" height="55.00" rx="6" fill="#c5d7ff"/>
+<text x="371.00" y="251.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="20">3</text>
+<rect x="437.00" y="216.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="497.00" y="251.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="563.00" y="216.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="623.00" y="251.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="689.00" y="216.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="749.00" y="251.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<text x="875.00" y="251.00" text-anchor="middle" fill="#48617b" font-weight="600" font-size="17">3/4</text>
+<text x="44.00" y="312.00" text-anchor="start" fill="#122944" font-weight="600" font-size="17">工件碰撞</text>
+<rect x="185.00" y="277.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="245.00" y="312.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="311.00" y="277.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="371.00" y="312.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="437.00" y="277.00" width="120.00" height="55.00" rx="6" fill="#205be5"/>
+<text x="497.00" y="312.00" text-anchor="middle" fill="white" font-weight="600" font-size="20">6</text>
+<rect x="563.00" y="277.00" width="120.00" height="55.00" rx="6" fill="#f5b797"/>
+<text x="623.00" y="312.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="20">3</text>
+<rect x="689.00" y="277.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="749.00" y="312.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<text x="875.00" y="312.00" text-anchor="middle" fill="#48617b" font-weight="600" font-size="17">6/9</text>
+<text x="44.00" y="373.00" text-anchor="start" fill="#122944" font-weight="600" font-size="17">工具端碰撞</text>
+<rect x="185.00" y="338.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="245.00" y="373.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="311.00" y="338.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="371.00" y="373.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="437.00" y="338.00" width="120.00" height="55.00" rx="6" fill="#f5b797"/>
+<text x="497.00" y="373.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="20">3</text>
+<rect x="563.00" y="338.00" width="120.00" height="55.00" rx="6" fill="#c5d7ff"/>
+<text x="623.00" y="373.00" text-anchor="middle" fill="#122944" font-weight="600" font-size="20">2</text>
+<rect x="689.00" y="338.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="749.00" y="373.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<text x="875.00" y="373.00" text-anchor="middle" fill="#48617b" font-weight="600" font-size="17">2/5</text>
+<text x="44.00" y="434.00" text-anchor="start" fill="#122944" font-weight="600" font-size="17">正常</text>
+<rect x="185.00" y="399.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="245.00" y="434.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="311.00" y="399.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="371.00" y="434.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="437.00" y="399.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="497.00" y="434.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="563.00" y="399.00" width="120.00" height="55.00" rx="6" fill="#ecf0f7"/>
+<text x="623.00" y="434.00" text-anchor="middle" fill="#8495aa" font-weight="600" font-size="20">0</text>
+<rect x="689.00" y="399.00" width="120.00" height="55.00" rx="6" fill="#205be5"/>
+<text x="749.00" y="434.00" text-anchor="middle" fill="white" font-weight="600" font-size="20">9</text>
+<text x="875.00" y="434.00" text-anchor="middle" fill="#48617b" font-weight="600" font-size="17">9/9</text>
+<polyline points="42.00,480.00 958.00,480.00" stroke="#dbe3ef" stroke-width="1" stroke-dasharray="none" fill="none" stroke-linejoin="round"/>
+<text x="43.00" y="512.00" text-anchor="start" fill="#122944" font-weight="500" font-size="15">蓝色为命中，橙色为误判。7 次误判中，工件与工具端的双向混淆占 6 次。各类仅有 4 至 9 条。</text>
+</g></svg>
