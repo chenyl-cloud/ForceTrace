@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 742" width="1120" height="742" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<title>换掉一个通道后，模型表现如何变化</title><desc>同一验证折内交换完整通道序列，每个窗口、每个通道重复 20 次。所有特征重新计算，模型参数保持不变。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36" y="35" font-size="14" fill="#007565" text-anchor="start" font-weight="600">FORCETRACE    /    LP5    •    DEVELOPMENT  128    /    v0.3</text>
+<text x="35" y="80" font-size="30" fill="#112d41" text-anchor="start" font-weight="600">换掉一个通道后，模型表现如何变化</text>
+<text x="36" y="114" font-size="17" fill="#496577" text-anchor="start" font-weight="400">同一验证折内交换完整通道序列，每个窗口、每个通道重复 20 次。所有特征重新计算，模型参数保持不变。</text>
+<line x1="187.0" y1="172" x2="187.0" y2="596" stroke="#496577" stroke-width="1" />
+<text x="187.0" y="620" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">0.0</text>
+<line x1="319.0" y1="172" x2="319.0" y2="596" stroke="#d9e4e9" stroke-width="1" />
+<text x="319.0" y="620" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">0.1</text>
+<line x1="451.0" y1="172" x2="451.0" y2="596" stroke="#d9e4e9" stroke-width="1" />
+<text x="451.0" y="620" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">0.2</text>
+<line x1="583.0" y1="172" x2="583.0" y2="596" stroke="#d9e4e9" stroke-width="1" />
+<text x="583.0" y="620" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">0.3</text>
+<line x1="715.0" y1="172" x2="715.0" y2="596" stroke="#d9e4e9" stroke-width="1" />
+<text x="715.0" y="620" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">0.4</text>
+<text x="888" y="162" font-size="16" fill="#355aa9" text-anchor="middle" font-weight="600">5 点展平</text>
+<text x="1020" y="162" font-size="16" fill="#007565" text-anchor="middle" font-weight="600">15 点加权</text>
+<text x="46" y="213" font-size="20" fill="#112d41" text-anchor="start" font-weight="600">Fx</text>
+<line x1="42" y1="242" x2="1074" y2="242" stroke="#d9e4e9" stroke-width="1" />
+<line x1="187.91310831850507" y1="198" x2="249.56062539758244" y2="198" stroke="#355aa9" stroke-width="3" />
+<circle cx="218.73686685804375" cy="198" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>Fx · raw · 0.02404 ± 0.02335</title></circle>
+<text x="888" y="213" font-size="18" fill="#355aa9" text-anchor="middle" font-weight="600">+0.024</text>
+<line x1="200.12643390871588" y1="218" x2="249.8335356028874" y2="218" stroke="#007565" stroke-width="3" />
+<circle cx="224.97998475580164" cy="218" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>Fx · balanced · 0.02877 ± 0.01883</title></circle>
+<text x="1020" y="213" font-size="18" fill="#007565" text-anchor="middle" font-weight="600">+0.029</text>
+<text x="46" y="282" font-size="20" fill="#112d41" text-anchor="start" font-weight="600">Fy</text>
+<line x1="42" y1="311" x2="1074" y2="311" stroke="#d9e4e9" stroke-width="1" />
+<line x1="196.50833809674884" y1="267" x2="246.43723581600813" y2="267" stroke="#355aa9" stroke-width="3" />
+<circle cx="221.47278695637849" cy="267" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>Fy · raw · 0.02612 ± 0.01891</title></circle>
+<text x="888" y="282" font-size="18" fill="#355aa9" text-anchor="middle" font-weight="600">+0.026</text>
+<line x1="203.00474726450068" y1="287" x2="256.9197676660917" y2="287" stroke="#007565" stroke-width="3" />
+<circle cx="229.96225746529618" cy="287" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>Fy · balanced · 0.03255 ± 0.02042</title></circle>
+<text x="1020" y="282" font-size="18" fill="#007565" text-anchor="middle" font-weight="600">+0.033</text>
+<text x="46" y="351" font-size="20" fill="#112d41" text-anchor="start" font-weight="600">Fz</text>
+<line x1="42" y1="380" x2="1074" y2="380" stroke="#d9e4e9" stroke-width="1" />
+<line x1="519.3033100285433" y1="336" x2="600.5188055169656" y2="336" stroke="#355aa9" stroke-width="3" />
+<circle cx="559.9110577727545" cy="336" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>Fz · raw · 0.28251 ± 0.03076</title></circle>
+<text x="888" y="351" font-size="18" fill="#355aa9" text-anchor="middle" font-weight="600">+0.283</text>
+<line x1="649.3700874794436" y1="356" x2="748.6806679220377" y2="356" stroke="#007565" stroke-width="3" />
+<circle cx="699.0253777007407" cy="356" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>Fz · balanced · 0.38790 ± 0.03762</title></circle>
+<text x="1020" y="351" font-size="18" fill="#007565" text-anchor="middle" font-weight="600">+0.388</text>
+<text x="46" y="420" font-size="20" fill="#112d41" text-anchor="start" font-weight="600">Tx</text>
+<line x1="42" y1="449" x2="1074" y2="449" stroke="#d9e4e9" stroke-width="1" />
+<line x1="209.57552542411412" y1="405" x2="272.7063858262837" y2="405" stroke="#355aa9" stroke-width="3" />
+<circle cx="241.1409556251989" cy="405" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>Tx · raw · 0.04102 ± 0.02391</title></circle>
+<text x="888" y="420" font-size="18" fill="#355aa9" text-anchor="middle" font-weight="600">+0.041</text>
+<line x1="143.063564661654" y1="425" x2="188.92078324524047" y2="425" stroke="#007565" stroke-width="3" />
+<circle cx="165.99217395344724" cy="425" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>Tx · balanced · -0.01592 ± 0.01737</title></circle>
+<text x="1020" y="420" font-size="18" fill="#007565" text-anchor="middle" font-weight="600">-0.016</text>
+<text x="46" y="489" font-size="20" fill="#112d41" text-anchor="start" font-weight="600">Ty</text>
+<line x1="42" y1="518" x2="1074" y2="518" stroke="#d9e4e9" stroke-width="1" />
+<line x1="206.18307680091468" y1="474" x2="275.42214420872915" y2="474" stroke="#355aa9" stroke-width="3" />
+<circle cx="240.8026105048219" cy="474" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>Ty · raw · 0.04076 ± 0.02623</title></circle>
+<text x="888" y="489" font-size="18" fill="#355aa9" text-anchor="middle" font-weight="600">+0.041</text>
+<line x1="139.28337177188672" y1="494" x2="193.97946544307925" y2="494" stroke="#007565" stroke-width="3" />
+<circle cx="166.63141860748297" cy="494" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>Ty · balanced · -0.01543 ± 0.02072</title></circle>
+<text x="1020" y="489" font-size="18" fill="#007565" text-anchor="middle" font-weight="600">-0.015</text>
+<text x="46" y="558" font-size="20" fill="#112d41" text-anchor="start" font-weight="600">Tz</text>
+<line x1="42" y1="587" x2="1074" y2="587" stroke="#d9e4e9" stroke-width="1" />
+<line x1="183.96022807700862" y1="543" x2="248.9335748530844" y2="543" stroke="#355aa9" stroke-width="3" />
+<circle cx="216.4469014650465" cy="543" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>Tz · raw · 0.02231 ± 0.02461</title></circle>
+<text x="888" y="558" font-size="18" fill="#355aa9" text-anchor="middle" font-weight="600">+0.022</text>
+<line x1="173.19941623047916" y1="563" x2="220.4256137692903" y2="563" stroke="#007565" stroke-width="3" />
+<circle cx="196.81251499988474" cy="563" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>Tz · balanced · 0.00743 ± 0.01789</title></circle>
+<text x="1020" y="558" font-size="18" fill="#007565" text-anchor="middle" font-weight="600">+0.007</text>
+<text x="430" y="655" font-size="17" fill="#112d41" text-anchor="middle" font-weight="400">置换前 Macro-F1 减去置换后 Macro-F1</text>
+<text x="38" y="705" font-size="16" fill="#496577" text-anchor="start" font-weight="400">点为平均下降量，横线为 ±1 个置换样本标准差。负值表示打乱后得分提高，不能据此断定通道无用。</text>
+</svg>

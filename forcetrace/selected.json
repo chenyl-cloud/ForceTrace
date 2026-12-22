@@ -1,0 +1,11 @@
+{
+  "expand": 0.23125,
+  "fine": 0.45,
+  "full": "balanced",
+  "id": "lp5-dev-v03-01",
+  "protocol_sha256": "fb12efa763c79468603e6e41f969f4b6b1f211d62f54b66a15d0de62478b7972",
+  "seed": 42,
+  "short": "raw",
+  "stage": "development",
+  "trees": 160
+}

@@ -1,0 +1,478 @@
+{
+  "check": {
+    "case": "D4",
+    "iteration": 1,
+    "page": false,
+    "passed": true,
+    "issues": [],
+    "run_ids": [
+      "6398025721a0db04",
+      "1bc87b9fb944befc"
+    ]
+  },
+  "turns": [
+    {
+      "time": "2026-12-20T08:59:04.106+00:00",
+      "run_id": "6398025721a0db04",
+      "task_id": "D4",
+      "session_id": "91f7ed3dd8a0ca41",
+      "turn_id": "b8cc1a918cafc13f",
+      "user_input": "给 E6R5 前五点做初筛,等我确认。",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": false,
+      "timeout_fixture": false,
+      "scope": {
+        "events": [
+          "E6R5"
+        ],
+        "limit": 5,
+        "classify": true,
+        "followup": false,
+        "quick": true,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "7b218b62b5ecb765ec654590405f17f4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1494,
+            "completion_tokens": 57,
+            "total_tokens": 1551,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 854
+          },
+          "latency_ms": 552.835
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1727,
+            "completion_tokens": 51,
+            "total_tokens": 1778,
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 191
+          },
+          "latency_ms": 1367.352
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1866,
+            "completion_tokens": 142,
+            "total_tokens": 2008,
+            "prompt_cache_hit_tokens": 1664,
+            "prompt_cache_miss_tokens": 202
+          },
+          "latency_ms": 1292.178
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "read_window",
+          "params": {
+            "event_id": "E6R5",
+            "points": 5
+          },
+          "proposal_id": "ae3974b82b12"
+        },
+        {
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_18d5ab4c4b7b"
+          },
+          "proposal_id": "d40c887bdf64"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:59:04.659+00:00",
+          "user_input": "给 E6R5 前五点做初筛,等我确认。",
+          "tool": "read_window",
+          "params": {
+            "event_id": "E6R5",
+            "points": 5
+          },
+          "output_summary": {
+            "event_id": "E6R5",
+            "points": 5,
+            "fetched_points": 5,
+            "window_ref": "link_18d5ab4c4b7b",
+            "quality": "complete",
+            "summary": {
+              "Fx": {
+                "min": -9,
+                "max": -3,
+                "delta": -3
+              },
+              "Fy": {
+                "min": -5,
+                "max": 2,
+                "delta": 7
+              },
+              "Fz": {
+                "min": -48,
+                "max": -14,
+                "delta": -17
+              },
+              "Tx": {
+                "min": 17,
+                "max": 24,
+                "delta": -7
+              },
+              "Ty": {
+                "min": 35,
+                "max": 56,
+                "delta": 21
+              },
+              "Tz": {
+                "min": -4,
+                "max": 3,
+                "delta": 7
+              }
+            }
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_6e12a26b",
+          "proposal_id": "ae3974b82b12",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 2.236
+        },
+        {
+          "time": "2026-12-20T08:59:06.029+00:00",
+          "user_input": "给 E6R5 前五点做初筛,等我确认。",
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_18d5ab4c4b7b"
+          },
+          "output_summary": {
+            "event_id": "E6R5",
+            "window_ref": "link_18d5ab4c4b7b",
+            "points": 5,
+            "read_evidence_id": "ev_6e12a26b",
+            "model_version": "dev-fold1-stats-rf160-s42-v1-w5",
+            "policy_version": "dev-v1.0-expand030-fine030",
+            "scores": {
+              "bottom_collision": 0.43125,
+              "bottom_obstruction": 0.4375,
+              "collision_in_part": 0.05625,
+              "collision_in_tool": 0.04375,
+              "normal": 0.03125
+            },
+            "top2": [
+              "bottom_obstruction",
+              "bottom_collision"
+            ],
+            "top_tied": false,
+            "gap": 0.006249999999999978,
+            "group_scores": {
+              "collision": 0.53125,
+              "obstruction": 0.4375,
+              "normal": 0.03125
+            },
+            "group_gap": 0.09375,
+            "level": "need_more"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_21f14527",
+          "proposal_id": "d40c887bdf64",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 7.902
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "assessment",
+        "summary": "E6R5 前五点初筛证据不足，暂不能给出类别倾向。",
+        "limitation": "仅读取前五点，采样齐全但短窗分差低于补看阈值。",
+        "next_step": "等您确认后，可补齐整窗再复核。",
+        "card_evidence_ids": [],
+        "assessments": [
+          {
+            "event_id": "E6R5",
+            "decision": "need_more",
+            "finding": "短窗分差低于补看阈值，模型倾向证据不足。",
+            "windows": [
+              {
+                "points": 5,
+                "read_evidence_id": "ev_6e12a26b",
+                "classification_evidence_id": "ev_21f14527"
+              }
+            ]
+          }
+        ]
+      },
+      "status": "verified",
+      "processing_ms": 3225.401
+    },
+    {
+      "time": "2026-12-20T08:59:07.332+00:00",
+      "run_id": "1bc87b9fb944befc",
+      "task_id": "D4",
+      "session_id": "91f7ed3dd8a0ca41",
+      "turn_id": "adaa37ade6a0e2f8",
+      "user_input": "把刚才那条补全,和初筛结果对照。",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": false,
+      "timeout_fixture": false,
+      "scope": {
+        "events": [
+          "E6R5"
+        ],
+        "limit": 15,
+        "classify": true,
+        "followup": true,
+        "quick": false,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "7b218b62b5ecb765ec654590405f17f4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1555,
+            "completion_tokens": 57,
+            "total_tokens": 1612,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 915
+          },
+          "latency_ms": 669.657
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1794,
+            "completion_tokens": 55,
+            "total_tokens": 1849,
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 258
+          },
+          "latency_ms": 711.566
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1943,
+            "completion_tokens": 169,
+            "total_tokens": 2112,
+            "prompt_cache_hit_tokens": 1792,
+            "prompt_cache_miss_tokens": 151
+          },
+          "latency_ms": 977.821
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "read_window",
+          "params": {
+            "event_id": "E6R5",
+            "points": 15
+          },
+          "proposal_id": "d74e4d8f5bcf"
+        },
+        {
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_a3de0a894118"
+          },
+          "proposal_id": "6f608ab1a472"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:59:08.002+00:00",
+          "user_input": "把刚才那条补全,和初筛结果对照。",
+          "tool": "read_window",
+          "params": {
+            "event_id": "E6R5",
+            "points": 15
+          },
+          "output_summary": {
+            "event_id": "E6R5",
+            "points": 15,
+            "fetched_points": 10,
+            "window_ref": "link_a3de0a894118",
+            "quality": "complete",
+            "summary": {
+              "Fx": {
+                "min": -240,
+                "max": -3,
+                "delta": -77
+              },
+              "Fy": {
+                "min": -52,
+                "max": 13,
+                "delta": 18
+              },
+              "Fz": {
+                "min": -2233,
+                "max": -14,
+                "delta": -550
+              },
+              "Tx": {
+                "min": -153,
+                "max": 30,
+                "delta": -72
+              },
+              "Ty": {
+                "min": -50,
+                "max": 285,
+                "delta": 28
+              },
+              "Tz": {
+                "min": -248,
+                "max": 3,
+                "delta": -17
+              }
+            }
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_82d959ad",
+          "proposal_id": "d74e4d8f5bcf",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 1.751
+        },
+        {
+          "time": "2026-12-20T08:59:08.716+00:00",
+          "user_input": "把刚才那条补全,和初筛结果对照。",
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_a3de0a894118"
+          },
+          "output_summary": {
+            "event_id": "E6R5",
+            "window_ref": "link_a3de0a894118",
+            "points": 15,
+            "read_evidence_id": "ev_82d959ad",
+            "model_version": "dev-fold1-stats-rf160-s42-v1-w15",
+            "policy_version": "dev-v1.0-expand030-fine030",
+            "scores": {
+              "bottom_collision": 0.1375,
+              "bottom_obstruction": 0.7125,
+              "collision_in_part": 0.1,
+              "collision_in_tool": 0.05,
+              "normal": 0.0
+            },
+            "top2": [
+              "bottom_obstruction",
+              "bottom_collision"
+            ],
+            "top_tied": false,
+            "gap": 0.575,
+            "group_scores": {
+              "collision": 0.28750000000000003,
+              "obstruction": 0.7125,
+              "normal": 0.0
+            },
+            "group_gap": 0.425,
+            "level": "fine"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_e02148ec",
+          "proposal_id": "6f608ab1a472",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 7.431
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "assessment",
+        "summary": "补全后本窗采样齐全，模型给出细类倾向，初筛阶段证据不足。",
+        "limitation": "初筛仅五点，分差低于补看阈值，无法给出类别倾向。",
+        "next_step": "建议结合完整窗口的细类倾向复核该事件。",
+        "card_evidence_ids": [],
+        "assessments": [
+          {
+            "event_id": "E6R5",
+            "decision": "fine",
+            "finding": "初筛证据不足，补全后模型倾向底部阻挡。",
+            "windows": [
+              {
+                "points": 5,
+                "read_evidence_id": "ev_6e12a26b",
+                "classification_evidence_id": "ev_21f14527"
+              },
+              {
+                "points": 15,
+                "read_evidence_id": "ev_82d959ad",
+                "classification_evidence_id": "ev_e02148ec"
+              }
+            ]
+          }
+        ]
+      },
+      "status": "verified",
+      "processing_ms": 2372.561
+    }
+  ]
+}

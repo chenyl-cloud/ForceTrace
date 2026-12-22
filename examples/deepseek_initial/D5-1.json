@@ -1,0 +1,208 @@
+{
+  "time": "2026-12-20T08:35:22.637+00:00",
+  "run_id": "dec82e3b909cc3bf",
+  "task_id": "D5",
+  "session_id": "1a239881496546b2",
+  "turn_id": "fd232da9342d51ba",
+  "user_input": "复盘 E7K2 的全部记录。",
+  "source": "llm_remote",
+  "mode": "development",
+  "fixture": true,
+  "timeout_fixture": false,
+  "scope": {
+    "events": [
+      "E7K2"
+    ],
+    "limit": 15,
+    "classify": true,
+    "followup": false,
+    "quick": false,
+    "block": null
+  },
+  "requested_model": "deepseek-flash",
+  "temperature": 0,
+  "prompt_sha256": "698b31b34aaacf70756394790cf139ebd3463895d0dcbf796fa5d17a22adbf39",
+  "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+  "provider_calls": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1173,
+        "completion_tokens": 57,
+        "total_tokens": 1230
+      },
+      "latency_ms": 665.722
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1419,
+        "completion_tokens": 55,
+        "total_tokens": 1474
+      },
+      "latency_ms": 1090.695
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1573,
+        "completion_tokens": 158,
+        "total_tokens": 1731
+      },
+      "latency_ms": 1601.373
+    }
+  ],
+  "proposals": [
+    {
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 15
+      },
+      "proposal_id": "13e69a1e696f"
+    },
+    {
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_a59212690eb7"
+      },
+      "proposal_id": "c1e6d627fb07"
+    }
+  ],
+  "calls": [
+    {
+      "time": "2026-12-20T08:35:23.303+00:00",
+      "user_input": "复盘 E7K2 的全部记录。",
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 15
+      },
+      "output_summary": {
+        "event_id": "E7K2",
+        "points": 15,
+        "fetched_points": 15,
+        "window_ref": "link_a59212690eb7",
+        "quality": "complete",
+        "summary": {
+          "Fx": {
+            "min": -39,
+            "max": 52,
+            "delta": -48
+          },
+          "Fy": {
+            "min": -20,
+            "max": 13,
+            "delta": -16
+          },
+          "Fz": {
+            "min": -406,
+            "max": -2,
+            "delta": -184
+          },
+          "Tx": {
+            "min": -56,
+            "max": 63,
+            "delta": 11
+          },
+          "Ty": {
+            "min": -41,
+            "max": 68,
+            "delta": 107
+          },
+          "Tz": {
+            "min": -11,
+            "max": 16,
+            "delta": -8
+          }
+        }
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_12f4d0e0",
+      "proposal_id": "13e69a1e696f",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 3.91
+    },
+    {
+      "time": "2026-12-20T08:35:24.398+00:00",
+      "user_input": "复盘 E7K2 的全部记录。",
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_a59212690eb7"
+      },
+      "output_summary": {
+        "event_id": "E7K2",
+        "window_ref": "link_a59212690eb7",
+        "points": 15,
+        "read_evidence_id": "ev_12f4d0e0",
+        "model_version": "dev-fold1-stats-rf160-s42-v1-w15",
+        "policy_version": "dev-v1.0-expand030-fine030",
+        "scores": {
+          "bottom_collision": 0.65625,
+          "bottom_obstruction": 0.1375,
+          "collision_in_part": 0.1625,
+          "collision_in_tool": 0.0375,
+          "normal": 0.00625
+        },
+        "top2": [
+          "bottom_collision",
+          "collision_in_part"
+        ],
+        "top_tied": false,
+        "gap": 0.49375,
+        "group_scores": {
+          "collision": 0.85625,
+          "obstruction": 0.1375,
+          "normal": 0.00625
+        },
+        "group_gap": 0.71875,
+        "level": "fine"
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_540b1e19",
+      "proposal_id": "c1e6d627fb07",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 13.42
+    }
+  ],
+  "drafts": [
+    {
+      "valid": true
+    }
+  ],
+  "answer": {
+    "kind": "assessment",
+    "assessments": [
+      {
+        "event_id": "E7K2",
+        "windows": [
+          {
+            "points": 15,
+            "read_evidence_id": "ev_12f4d0e0",
+            "classification_evidence_id": "ev_540b1e19"
+          }
+        ],
+        "decision": "fine",
+        "finding": "全窗十五点数据完整。模型倾向为底部碰撞，细类与大类首位一致。"
+      }
+    ],
+    "card_evidence_ids": [],
+    "summary": "已复盘 E7K2 的全部十五点记录。数据完整，分类器首选标签为底部碰撞。",
+    "limitation": "仅有本轮单窗观测，无正常基线可比。结论为模型倾向，不代表已确认的物理原因。",
+    "next_step": "建议结合现场记录复核该窗的底部碰撞倾向。"
+  },
+  "status": "verified",
+  "processing_ms": 3377.33
+}

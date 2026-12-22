@@ -1,0 +1,226 @@
+{
+  "time": "2026-12-20T08:35:15.571+00:00",
+  "run_id": "85fd4f4d13258763",
+  "task_id": "D4",
+  "session_id": "fbe7efd419dcc418",
+  "turn_id": "143698c3f86cd079",
+  "user_input": "给 E6R5 前五点做初筛,等我确认。",
+  "source": "llm_remote",
+  "mode": "development",
+  "fixture": false,
+  "timeout_fixture": false,
+  "scope": {
+    "events": [
+      "E6R5"
+    ],
+    "limit": 5,
+    "classify": true,
+    "followup": false,
+    "quick": true,
+    "block": null
+  },
+  "requested_model": "deepseek-flash",
+  "temperature": 0,
+  "prompt_sha256": "698b31b34aaacf70756394790cf139ebd3463895d0dcbf796fa5d17a22adbf39",
+  "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+  "provider_calls": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1179,
+        "completion_tokens": 57,
+        "total_tokens": 1236
+      },
+      "latency_ms": 593.346
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1416,
+        "completion_tokens": 51,
+        "total_tokens": 1467
+      },
+      "latency_ms": 715.669
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1552,
+        "completion_tokens": 160,
+        "total_tokens": 1712
+      },
+      "latency_ms": 1684.433
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1008,
+        "completion_tokens": 125,
+        "total_tokens": 1133
+      },
+      "latency_ms": 915.308
+    }
+  ],
+  "proposals": [
+    {
+      "tool": "read_window",
+      "params": {
+        "event_id": "E6R5",
+        "points": 5
+      },
+      "proposal_id": "4e0c8ffc62ca"
+    },
+    {
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_2c270aea4901"
+      },
+      "proposal_id": "52569cf7eec3"
+    }
+  ],
+  "calls": [
+    {
+      "time": "2026-12-20T08:35:16.165+00:00",
+      "user_input": "给 E6R5 前五点做初筛,等我确认。",
+      "tool": "read_window",
+      "params": {
+        "event_id": "E6R5",
+        "points": 5
+      },
+      "output_summary": {
+        "event_id": "E6R5",
+        "points": 5,
+        "fetched_points": 5,
+        "window_ref": "link_2c270aea4901",
+        "quality": "complete",
+        "summary": {
+          "Fx": {
+            "min": -9,
+            "max": -3,
+            "delta": -3
+          },
+          "Fy": {
+            "min": -5,
+            "max": 2,
+            "delta": 7
+          },
+          "Fz": {
+            "min": -48,
+            "max": -14,
+            "delta": -17
+          },
+          "Tx": {
+            "min": 17,
+            "max": 24,
+            "delta": -7
+          },
+          "Ty": {
+            "min": 35,
+            "max": 56,
+            "delta": 21
+          },
+          "Tz": {
+            "min": -4,
+            "max": 3,
+            "delta": 7
+          }
+        }
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_e8290e38",
+      "proposal_id": "4e0c8ffc62ca",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 2.004
+    },
+    {
+      "time": "2026-12-20T08:35:16.882+00:00",
+      "user_input": "给 E6R5 前五点做初筛,等我确认。",
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_2c270aea4901"
+      },
+      "output_summary": {
+        "event_id": "E6R5",
+        "window_ref": "link_2c270aea4901",
+        "points": 5,
+        "read_evidence_id": "ev_e8290e38",
+        "model_version": "dev-fold1-stats-rf160-s42-v1-w5",
+        "policy_version": "dev-v1.0-expand030-fine030",
+        "scores": {
+          "bottom_collision": 0.43125,
+          "bottom_obstruction": 0.4375,
+          "collision_in_part": 0.05625,
+          "collision_in_tool": 0.04375,
+          "normal": 0.03125
+        },
+        "top2": [
+          "bottom_obstruction",
+          "bottom_collision"
+        ],
+        "top_tied": false,
+        "gap": 0.006249999999999978,
+        "group_scores": {
+          "collision": 0.53125,
+          "obstruction": 0.4375,
+          "normal": 0.03125
+        },
+        "group_gap": 0.09375,
+        "level": "need_more"
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_a692b956",
+      "proposal_id": "52569cf7eec3",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 13.858
+    }
+  ],
+  "drafts": [
+    {
+      "valid": false,
+      "reason": "请只返回要求的合法 JSON 对象",
+      "answer": {
+        "malformed": true
+      }
+    },
+    {
+      "valid": true
+    }
+  ],
+  "answer": {
+    "kind": "assessment",
+    "assessments": [
+      {
+        "event_id": "E6R5",
+        "windows": [
+          {
+            "points": 5,
+            "read_evidence_id": "ev_e8290e38",
+            "classification_evidence_id": "ev_a692b956"
+          }
+        ],
+        "decision": "need_more",
+        "finding": "短窗数据完整，模型倾向需更多数据确认。"
+      }
+    ],
+    "card_evidence_ids": [],
+    "summary": "已对前五点做初筛，模型倾向为需补看。",
+    "limitation": "仅覆盖短窗，未补看更长窗口。",
+    "next_step": "待确认后再决定是否补看更长窗口。"
+  },
+  "status": "verified",
+  "processing_ms": 3927.973
+}

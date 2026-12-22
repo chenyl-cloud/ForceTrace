@@ -1,0 +1,213 @@
+{
+  "time": "2026-12-20T08:35:19.500+00:00",
+  "run_id": "02e3d6ac4e10bad6",
+  "task_id": "D4",
+  "session_id": "fbe7efd419dcc418",
+  "turn_id": "ed7eb31c4c1f3ded",
+  "user_input": "把刚才那条补全,和初筛结果对照。",
+  "source": "llm_remote",
+  "mode": "development",
+  "fixture": false,
+  "timeout_fixture": false,
+  "scope": {
+    "events": [
+      "E6R5"
+    ],
+    "limit": 15,
+    "classify": true,
+    "followup": true,
+    "quick": false,
+    "block": null
+  },
+  "requested_model": "deepseek-flash",
+  "temperature": 0,
+  "prompt_sha256": "698b31b34aaacf70756394790cf139ebd3463895d0dcbf796fa5d17a22adbf39",
+  "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+  "provider_calls": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1222,
+        "completion_tokens": 57,
+        "total_tokens": 1279
+      },
+      "latency_ms": 620.892
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1465,
+        "completion_tokens": 53,
+        "total_tokens": 1518
+      },
+      "latency_ms": 757.563
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1613,
+        "completion_tokens": 196,
+        "total_tokens": 1809
+      },
+      "latency_ms": 1730.856
+    }
+  ],
+  "proposals": [
+    {
+      "tool": "read_window",
+      "params": {
+        "event_id": "E6R5",
+        "points": 15
+      },
+      "proposal_id": "eaa6a3761d65"
+    },
+    {
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_133e42817a0b"
+      },
+      "proposal_id": "ac246bc34d90"
+    }
+  ],
+  "calls": [
+    {
+      "time": "2026-12-20T08:35:20.121+00:00",
+      "user_input": "把刚才那条补全,和初筛结果对照。",
+      "tool": "read_window",
+      "params": {
+        "event_id": "E6R5",
+        "points": 15
+      },
+      "output_summary": {
+        "event_id": "E6R5",
+        "points": 15,
+        "fetched_points": 10,
+        "window_ref": "link_133e42817a0b",
+        "quality": "complete",
+        "summary": {
+          "Fx": {
+            "min": -240,
+            "max": -3,
+            "delta": -77
+          },
+          "Fy": {
+            "min": -52,
+            "max": 13,
+            "delta": 18
+          },
+          "Fz": {
+            "min": -2233,
+            "max": -14,
+            "delta": -550
+          },
+          "Tx": {
+            "min": -153,
+            "max": 30,
+            "delta": -72
+          },
+          "Ty": {
+            "min": -50,
+            "max": 285,
+            "delta": 28
+          },
+          "Tz": {
+            "min": -248,
+            "max": 3,
+            "delta": -17
+          }
+        }
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_67337dd1",
+      "proposal_id": "eaa6a3761d65",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 3.516
+    },
+    {
+      "time": "2026-12-20T08:35:20.882+00:00",
+      "user_input": "把刚才那条补全,和初筛结果对照。",
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_133e42817a0b"
+      },
+      "output_summary": {
+        "event_id": "E6R5",
+        "window_ref": "link_133e42817a0b",
+        "points": 15,
+        "read_evidence_id": "ev_67337dd1",
+        "model_version": "dev-fold1-stats-rf160-s42-v1-w15",
+        "policy_version": "dev-v1.0-expand030-fine030",
+        "scores": {
+          "bottom_collision": 0.1375,
+          "bottom_obstruction": 0.7125,
+          "collision_in_part": 0.1,
+          "collision_in_tool": 0.05,
+          "normal": 0.0
+        },
+        "top2": [
+          "bottom_obstruction",
+          "bottom_collision"
+        ],
+        "top_tied": false,
+        "gap": 0.575,
+        "group_scores": {
+          "collision": 0.28750000000000003,
+          "obstruction": 0.7125,
+          "normal": 0.0
+        },
+        "group_gap": 0.425,
+        "level": "fine"
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_ebdbe415",
+      "proposal_id": "ac246bc34d90",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 13.137
+    }
+  ],
+  "drafts": [
+    {
+      "valid": true
+    }
+  ],
+  "answer": {
+    "kind": "assessment",
+    "assessments": [
+      {
+        "event_id": "E6R5",
+        "windows": [
+          {
+            "points": 5,
+            "read_evidence_id": "ev_e8290e38",
+            "classification_evidence_id": "ev_a692b956"
+          },
+          {
+            "points": 15,
+            "read_evidence_id": "ev_67337dd1",
+            "classification_evidence_id": "ev_ebdbe415"
+          }
+        ],
+        "decision": "fine",
+        "finding": "五点初筛模型倾向为需补看。十五点全窗数据完整。全窗模型首选标签为底部阻挡。细类与大类首位一致。"
+      }
+    ],
+    "card_evidence_ids": [],
+    "summary": "已补齐该事件全窗并分类。初筛仅提示需补看。全窗首选标签为底部阻挡。",
+    "limitation": "初筛无首选标签。全窗结论为模型倾向。无正常基线，未评价信号波动或异常性。",
+    "next_step": "建议人工复核该窗底部阻挡倾向。"
+  },
+  "status": "verified",
+  "processing_ms": 3132.702
+}

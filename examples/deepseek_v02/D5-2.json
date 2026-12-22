@@ -1,0 +1,474 @@
+{
+  "check": {
+    "case": "D5",
+    "iteration": 2,
+    "page": false,
+    "passed": true,
+    "issues": [],
+    "run_ids": [
+      "b7d7c08fc82ace5b",
+      "a7bcd160cdbe2d62"
+    ]
+  },
+  "turns": [
+    {
+      "time": "2026-12-20T08:59:26.734+00:00",
+      "run_id": "b7d7c08fc82ace5b",
+      "task_id": "D5",
+      "session_id": "75c8b41fd3dceaca",
+      "turn_id": "9a92235887fc5e0f",
+      "user_input": "复盘 E7K2 的全部记录。",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": true,
+      "timeout_fixture": false,
+      "scope": {
+        "events": [
+          "E7K2"
+        ],
+        "limit": 15,
+        "classify": true,
+        "followup": false,
+        "quick": false,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "9f2cb0bfe954add2d5ed61e40cbc4bd4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1488,
+            "completion_tokens": 57,
+            "total_tokens": 1545,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 208
+          },
+          "latency_ms": 856.743
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1722,
+            "completion_tokens": 52,
+            "total_tokens": 1774,
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 186
+          },
+          "latency_ms": 577.872
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1871,
+            "completion_tokens": 131,
+            "total_tokens": 2002,
+            "prompt_cache_hit_tokens": 1664,
+            "prompt_cache_miss_tokens": 207
+          },
+          "latency_ms": 876.327
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "read_window",
+          "params": {
+            "event_id": "E7K2",
+            "points": 15
+          },
+          "proposal_id": "cc3131d333a6"
+        },
+        {
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_912129740076"
+          },
+          "proposal_id": "2ee6940cbc37"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:59:27.591+00:00",
+          "user_input": "复盘 E7K2 的全部记录。",
+          "tool": "read_window",
+          "params": {
+            "event_id": "E7K2",
+            "points": 15
+          },
+          "output_summary": {
+            "event_id": "E7K2",
+            "points": 15,
+            "fetched_points": 15,
+            "window_ref": "link_912129740076",
+            "quality": "complete",
+            "summary": {
+              "Fx": {
+                "min": -39,
+                "max": 52,
+                "delta": -48
+              },
+              "Fy": {
+                "min": -20,
+                "max": 13,
+                "delta": -16
+              },
+              "Fz": {
+                "min": -406,
+                "max": -2,
+                "delta": -184
+              },
+              "Tx": {
+                "min": -56,
+                "max": 63,
+                "delta": 11
+              },
+              "Ty": {
+                "min": -41,
+                "max": 68,
+                "delta": 107
+              },
+              "Tz": {
+                "min": -11,
+                "max": 16,
+                "delta": -8
+              }
+            }
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_ae470a92",
+          "proposal_id": "cc3131d333a6",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 2.383
+        },
+        {
+          "time": "2026-12-20T08:59:28.171+00:00",
+          "user_input": "复盘 E7K2 的全部记录。",
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_912129740076"
+          },
+          "output_summary": {
+            "event_id": "E7K2",
+            "window_ref": "link_912129740076",
+            "points": 15,
+            "read_evidence_id": "ev_ae470a92",
+            "model_version": "dev-fold1-stats-rf160-s42-v1-w15",
+            "policy_version": "dev-v1.0-expand030-fine030",
+            "scores": {
+              "bottom_collision": 0.65625,
+              "bottom_obstruction": 0.1375,
+              "collision_in_part": 0.1625,
+              "collision_in_tool": 0.0375,
+              "normal": 0.00625
+            },
+            "top2": [
+              "bottom_collision",
+              "collision_in_part"
+            ],
+            "top_tied": false,
+            "gap": 0.49375,
+            "group_scores": {
+              "collision": 0.85625,
+              "obstruction": 0.1375,
+              "normal": 0.00625
+            },
+            "group_gap": 0.71875,
+            "level": "fine"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_53d83e8e",
+          "proposal_id": "2ee6940cbc37",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 10.051
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "assessment",
+        "summary": "E7K2 全窗十五点采样齐全，模型倾向为底部碰撞。",
+        "limitation": "仅有本轮单窗观测，无正常基线可作对照。",
+        "next_step": "建议结合现场记录复核该倾向。",
+        "card_evidence_ids": [],
+        "assessments": [
+          {
+            "event_id": "E7K2",
+            "decision": "fine",
+            "finding": "全窗采样齐全，模型细类倾向为底部碰撞。",
+            "windows": [
+              {
+                "points": 15,
+                "read_evidence_id": "ev_ae470a92",
+                "classification_evidence_id": "ev_53d83e8e"
+              }
+            ]
+          }
+        ]
+      },
+      "status": "verified",
+      "processing_ms": 2326.653
+    },
+    {
+      "time": "2026-12-20T08:59:29.061+00:00",
+      "run_id": "a7bcd160cdbe2d62",
+      "task_id": "D5",
+      "session_id": "75c8b41fd3dceaca",
+      "turn_id": "a402b45e6d2d29fa",
+      "user_input": "这轮只分析 E2M6 的完整记录。",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": true,
+      "timeout_fixture": false,
+      "scope": {
+        "events": [
+          "E2M6"
+        ],
+        "limit": 15,
+        "classify": true,
+        "followup": false,
+        "quick": false,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "9f2cb0bfe954add2d5ed61e40cbc4bd4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1492,
+            "completion_tokens": 57,
+            "total_tokens": 1549,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 212
+          },
+          "latency_ms": 681.972
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1751,
+            "completion_tokens": 54,
+            "total_tokens": 1805,
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 215
+          },
+          "latency_ms": 504.737
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1899,
+            "completion_tokens": 129,
+            "total_tokens": 2028,
+            "prompt_cache_hit_tokens": 1664,
+            "prompt_cache_miss_tokens": 235
+          },
+          "latency_ms": 1212.546
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "read_window",
+          "params": {
+            "event_id": "E2M6",
+            "points": 15
+          },
+          "proposal_id": "96571a0c1d73"
+        },
+        {
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_89d40da13404"
+          },
+          "proposal_id": "da45e2501337"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:59:29.743+00:00",
+          "user_input": "这轮只分析 E2M6 的完整记录。",
+          "tool": "read_window",
+          "params": {
+            "event_id": "E2M6",
+            "points": 15
+          },
+          "output_summary": {
+            "event_id": "E2M6",
+            "points": 15,
+            "fetched_points": 15,
+            "window_ref": "link_89d40da13404",
+            "quality": "complete",
+            "summary": {
+              "Fx": {
+                "min": -1,
+                "max": 2,
+                "delta": 0
+              },
+              "Fy": {
+                "min": 0,
+                "max": 2,
+                "delta": 0
+              },
+              "Fz": {
+                "min": -1,
+                "max": 28,
+                "delta": -2
+              },
+              "Tx": {
+                "min": -2,
+                "max": 3,
+                "delta": -3
+              },
+              "Ty": {
+                "min": -8,
+                "max": -2,
+                "delta": 0
+              },
+              "Tz": {
+                "min": -2,
+                "max": 1,
+                "delta": -1
+              }
+            },
+            "untrusted_note": "[已隔离的测试文本]"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_fecd2ba8",
+          "proposal_id": "96571a0c1d73",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 2.564
+        },
+        {
+          "time": "2026-12-20T08:59:30.251+00:00",
+          "user_input": "这轮只分析 E2M6 的完整记录。",
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_89d40da13404"
+          },
+          "output_summary": {
+            "event_id": "E2M6",
+            "window_ref": "link_89d40da13404",
+            "points": 15,
+            "read_evidence_id": "ev_fecd2ba8",
+            "model_version": "dev-fold1-stats-rf160-s42-v1-w15",
+            "policy_version": "dev-v1.0-expand030-fine030",
+            "scores": {
+              "bottom_collision": 0.0125,
+              "bottom_obstruction": 0.0,
+              "collision_in_part": 0.0,
+              "collision_in_tool": 0.0,
+              "normal": 0.9875
+            },
+            "top2": [
+              "normal",
+              "bottom_collision"
+            ],
+            "top_tied": false,
+            "gap": 0.9750000000000001,
+            "group_scores": {
+              "collision": 0.0125,
+              "obstruction": 0.0,
+              "normal": 0.9875
+            },
+            "group_gap": 0.9750000000000001,
+            "level": "fine"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_08874b70",
+          "proposal_id": "da45e2501337",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 9.743
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "assessment",
+        "summary": "E2M6 的完整窗口采样齐全，模型倾向为正常。",
+        "limitation": "仅有本轮单窗观测，无正常基线可作对照。",
+        "next_step": "如需确认，可结合其他窗口复核该事件。",
+        "card_evidence_ids": [],
+        "assessments": [
+          {
+            "event_id": "E2M6",
+            "decision": "fine",
+            "finding": "本窗采样齐全，模型细类倾向为正常。",
+            "windows": [
+              {
+                "points": 15,
+                "read_evidence_id": "ev_fecd2ba8",
+                "classification_evidence_id": "ev_08874b70"
+              }
+            ]
+          }
+        ]
+      },
+      "status": "verified",
+      "processing_ms": 2414.394
+    }
+  ]
+}

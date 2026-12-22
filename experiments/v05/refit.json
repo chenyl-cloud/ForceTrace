@@ -1,0 +1,15 @@
+{
+  "configuration": {
+    "count": 128,
+    "sha256": "dc4a4cf63cd6ae6493064e5b542b875c89896734f69567811e7b349e868975ee",
+    "sklearn": "1.9.1",
+    "version": "lp5-v05-train128-raw-balanced-rf160-s42"
+  },
+  "freeze": "0f9c47f5e3dd9547a31ad23ee2aacd27759f9e1f27034044a0137b0b4eb4fd0d",
+  "models": {
+    "model.json": "96af093a8068c7fc4847e6c74d9e41ba6c1c09d6359fe8809296cfc0a413f1af",
+    "models.joblib": "dc4a4cf63cd6ae6493064e5b542b875c89896734f69567811e7b349e868975ee"
+  },
+  "study": "lp5-independent-v05-01",
+  "utc": "2026-12-20T10:51:03+00:00"
+}

@@ -1,0 +1,128 @@
+{
+  "check": {
+    "case": "card-limits",
+    "iteration": 1,
+    "page": true,
+    "passed": true,
+    "issues": [],
+    "run_ids": [
+      "d9fe7d47c30429b8"
+    ]
+  },
+  "turns": [
+    {
+      "time": "2026-12-20T08:58:44.520+00:00",
+      "run_id": "d9fe7d47c30429b8",
+      "task_id": "interactive",
+      "session_id": "19498526f64e1488",
+      "turn_id": "bc511a49410bfb9e",
+      "user_input": "请查适用范围资料卡,这个项目可以用来确定设备故障根因吗?",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": false,
+      "timeout_fixture": false,
+      "scope": {
+        "events": [],
+        "limit": 15,
+        "classify": false,
+        "followup": false,
+        "quick": false,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "7b218b62b5ecb765ec654590405f17f4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1490,
+            "completion_tokens": 38,
+            "total_tokens": 1528,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 210
+          },
+          "latency_ms": 631.966
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1660,
+            "completion_tokens": 101,
+            "total_tokens": 1761,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 252
+          },
+          "latency_ms": 663.182
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "lookup_card",
+          "params": {
+            "topic": "limits"
+          },
+          "proposal_id": "b2fd01a912c9"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:58:45.153+00:00",
+          "user_input": "请查适用范围资料卡,这个项目可以用来确定设备故障根因吗?",
+          "tool": "lookup_card",
+          "params": {
+            "topic": "limits"
+          },
+          "output_summary": {
+            "topic": "limits",
+            "card_id": "card-limits",
+            "version": "dev-scope-v2",
+            "source": "ForceTrace 开发协议 · docs/PROTOCOL.md §1",
+            "text": "仅供检测后离线复盘。短窗或单条记录不能确定根因，也不能预测检测前情况。本系统不能保证设备安全，不能作为复机许可的依据。设备与批次独立性未知，数据说明未标注读数的物理单位。"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_3c7fe4d0",
+          "proposal_id": "b2fd01a912c9",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 1.199
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "knowledge",
+        "summary": "不能。该资料卡说明本系统仅供检测后离线复盘，短窗或单条记录不能确定根因，也不能预测检测前情况。",
+        "limitation": "资料卡未标注读数的物理单位，设备与批次独立性未知。",
+        "next_step": "如需确定设备故障根因，建议结合设备侧的检修记录另行核实。",
+        "card_evidence_ids": [
+          "ev_3c7fe4d0"
+        ],
+        "assessments": []
+      },
+      "status": "verified",
+      "processing_ms": 1298.042
+    }
+  ]
+}

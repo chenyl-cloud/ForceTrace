@@ -1,0 +1,445 @@
+{
+  "status": "synthetic_contract_examples_only",
+  "usage": "独立结构示例，合成事件和令牌不能用于真实请求。answers 互为独立的示例回复，不共享实际会话。示例阈值仅用于手算，不参与选模或正式统计。",
+  "synthetic_thresholds": {
+    "expand": 0.3,
+    "fine": 0.1,
+    "collision_min": 0.5,
+    "group_gap_min": 0.15
+  },
+  "tools": [
+    {
+      "name": "read_window",
+      "arguments": {
+        "event_id": "EX01",
+        "points": 5
+      },
+      "result": {
+        "tool": "read_window",
+        "ok": true,
+        "code": "ok",
+        "evidence_id": "ev_w15",
+        "data": {
+          "event_id": "EX01",
+          "window_ref": "fixture_only_EX01_05_ABC",
+          "points": 5,
+          "fetched_points": 5,
+          "quality": "complete",
+          "summary": {
+            "Fx": {
+              "min": -3,
+              "max": 3,
+              "delta": -3
+            },
+            "Fy": {
+              "min": -4,
+              "max": 4,
+              "delta": -2
+            },
+            "Fz": {
+              "min": -5,
+              "max": 5,
+              "delta": -1
+            },
+            "Tx": {
+              "min": -6,
+              "max": 6,
+              "delta": 0
+            },
+            "Ty": {
+              "min": -7,
+              "max": 7,
+              "delta": 1
+            },
+            "Tz": {
+              "min": -8,
+              "max": 8,
+              "delta": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "classify_window",
+      "arguments": {
+        "window_ref": "fixture_only_EX01_05_ABC"
+      },
+      "result": {
+        "tool": "classify_window",
+        "ok": true,
+        "code": "ok",
+        "evidence_id": "ev_c15",
+        "data": {
+          "event_id": "EX01",
+          "window_ref": "fixture_only_EX01_05_ABC",
+          "points": 5,
+          "read_evidence_id": "ev_w15",
+          "model_version": "synthetic-5",
+          "policy_version": "fixture-v1",
+          "scores": {
+            "bottom_collision": 0.1,
+            "bottom_obstruction": 0.05,
+            "collision_in_part": 0.35,
+            "collision_in_tool": 0.15,
+            "normal": 0.35
+          },
+          "top2": [
+            "collision_in_part",
+            "normal"
+          ],
+          "top_tied": true,
+          "gap": 0,
+          "group_scores": {
+            "collision": 0.6,
+            "obstruction": 0.05,
+            "normal": 0.35
+          },
+          "group_gap": 0.25,
+          "level": "need_more"
+        }
+      }
+    },
+    {
+      "name": "read_window",
+      "arguments": {
+        "event_id": "EX01",
+        "points": 15
+      },
+      "result": {
+        "tool": "read_window",
+        "ok": true,
+        "code": "ok",
+        "evidence_id": "ev_w115",
+        "data": {
+          "event_id": "EX01",
+          "window_ref": "fixture_only_EX01_15_DEF",
+          "points": 15,
+          "fetched_points": 10,
+          "quality": "complete",
+          "summary": {
+            "Fx": {
+              "min": -5,
+              "max": 5,
+              "delta": -5
+            },
+            "Fy": {
+              "min": -6,
+              "max": 6,
+              "delta": -4
+            },
+            "Fz": {
+              "min": -7,
+              "max": 7,
+              "delta": -3
+            },
+            "Tx": {
+              "min": -8,
+              "max": 8,
+              "delta": -2
+            },
+            "Ty": {
+              "min": -9,
+              "max": 9,
+              "delta": -1
+            },
+            "Tz": {
+              "min": -10,
+              "max": 10,
+              "delta": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "classify_window",
+      "arguments": {
+        "window_ref": "fixture_only_EX01_15_DEF"
+      },
+      "result": {
+        "tool": "classify_window",
+        "ok": true,
+        "code": "ok",
+        "evidence_id": "ev_c115",
+        "data": {
+          "event_id": "EX01",
+          "window_ref": "fixture_only_EX01_15_DEF",
+          "points": 15,
+          "read_evidence_id": "ev_w115",
+          "model_version": "synthetic-15",
+          "policy_version": "fixture-v1",
+          "scores": {
+            "bottom_collision": 0,
+            "bottom_obstruction": 0,
+            "collision_in_part": 0.3,
+            "collision_in_tool": 0.28,
+            "normal": 0.42
+          },
+          "top2": [
+            "normal",
+            "collision_in_part"
+          ],
+          "top_tied": false,
+          "gap": 0.12,
+          "group_scores": {
+            "collision": 0.58,
+            "obstruction": 0,
+            "normal": 0.42
+          },
+          "group_gap": 0.16,
+          "level": "family"
+        }
+      }
+    },
+    {
+      "name": "read_window",
+      "arguments": {
+        "event_id": "EX02",
+        "points": 15
+      },
+      "result": {
+        "tool": "read_window",
+        "ok": true,
+        "code": "ok",
+        "evidence_id": "ev_w215",
+        "data": {
+          "event_id": "EX02",
+          "window_ref": "fixture_only_EX02_15_GHI",
+          "points": 15,
+          "fetched_points": 15,
+          "quality": "complete",
+          "summary": {
+            "Fx": {
+              "min": -4,
+              "max": 4,
+              "delta": -4
+            },
+            "Fy": {
+              "min": -5,
+              "max": 5,
+              "delta": -3
+            },
+            "Fz": {
+              "min": -6,
+              "max": 6,
+              "delta": -2
+            },
+            "Tx": {
+              "min": -7,
+              "max": 7,
+              "delta": -1
+            },
+            "Ty": {
+              "min": -8,
+              "max": 8,
+              "delta": 0
+            },
+            "Tz": {
+              "min": -9,
+              "max": 9,
+              "delta": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "classify_window",
+      "arguments": {
+        "window_ref": "fixture_only_EX02_15_GHI"
+      },
+      "result": {
+        "tool": "classify_window",
+        "ok": true,
+        "code": "ok",
+        "evidence_id": "ev_c215",
+        "data": {
+          "event_id": "EX02",
+          "window_ref": "fixture_only_EX02_15_GHI",
+          "points": 15,
+          "read_evidence_id": "ev_w215",
+          "model_version": "synthetic-15",
+          "policy_version": "fixture-v1",
+          "scores": {
+            "bottom_collision": 0.02,
+            "bottom_obstruction": 0.84,
+            "collision_in_part": 0.05,
+            "collision_in_tool": 0.04,
+            "normal": 0.05
+          },
+          "top2": [
+            "bottom_obstruction",
+            "collision_in_part"
+          ],
+          "top_tied": false,
+          "gap": 0.79,
+          "group_scores": {
+            "collision": 0.11,
+            "obstruction": 0.84,
+            "normal": 0.05
+          },
+          "group_gap": 0.73,
+          "level": "fine"
+        }
+      }
+    },
+    {
+      "name": "lookup_card",
+      "arguments": {
+        "topic": "dataset"
+      },
+      "result": {
+        "tool": "lookup_card",
+        "ok": true,
+        "code": "ok",
+        "evidence_id": "ev_k01",
+        "data": {
+          "topic": "dataset",
+          "card_id": "dataset-demo",
+          "version": "fixture-v1",
+          "source": "https://archive.ics.uci.edu/dataset/138/robot+execution+failures",
+          "text": "每个事件在检测之后记录 15 个采样点，完整观察窗口为 315 ms。"
+        }
+      }
+    },
+    {
+      "name": "read_window",
+      "arguments": {
+        "event_id": "E0ZZ",
+        "points": 15
+      },
+      "result": {
+        "tool": "read_window",
+        "ok": false,
+        "code": "not_found",
+        "evidence_id": "ev_err01",
+        "data": {
+          "message": "未找到指定记录。"
+        }
+      }
+    }
+  ],
+  "answers": [
+    {
+      "kind": "knowledge",
+      "assessments": [],
+      "card_evidence_ids": [
+        "ev_k01"
+      ],
+      "summary": "完整窗口含检测后的 15 点，共 315 ms。",
+      "limitation": "无法据此评价检测前的变化。",
+      "next_step": "如需复盘，请提供事件号。"
+    },
+    {
+      "kind": "assessment",
+      "assessments": [
+        {
+          "event_id": "EX01",
+          "windows": [
+            {
+              "points": 5,
+              "read_evidence_id": "ev_w15",
+              "classification_evidence_id": null
+            }
+          ],
+          "decision": "observed_only",
+          "finding": "前五点均含六个通道。"
+        }
+      ],
+      "card_evidence_ids": [],
+      "summary": "前五点齐全。",
+      "limitation": "仅核对了完整性。",
+      "next_step": "如需初筛，请明确授权。"
+    },
+    {
+      "kind": "assessment",
+      "assessments": [
+        {
+          "event_id": "EX01",
+          "windows": [
+            {
+              "points": 5,
+              "read_evidence_id": "ev_w15",
+              "classification_evidence_id": "ev_c15"
+            },
+            {
+              "points": 15,
+              "read_evidence_id": "ev_w115",
+              "classification_evidence_id": "ev_c115"
+            }
+          ],
+          "decision": "family",
+          "finding": "补齐后碰撞类别的合计得分居首，具体位置待复核。"
+        }
+      ],
+      "card_evidence_ids": [],
+      "summary": "短窗证据不足，补齐后仅支持碰撞倾向。",
+      "limitation": "五类首选与大类首选不一致，位置尚不明确。",
+      "next_step": "请结合其他记录人工核对。"
+    },
+    {
+      "kind": "comparison",
+      "assessments": [
+        {
+          "event_id": "EX01",
+          "windows": [
+            {
+              "points": 5,
+              "read_evidence_id": "ev_w15",
+              "classification_evidence_id": "ev_c15"
+            },
+            {
+              "points": 15,
+              "read_evidence_id": "ev_w115",
+              "classification_evidence_id": "ev_c115"
+            }
+          ],
+          "decision": "family",
+          "finding": "补齐后碰撞类别的合计得分居首，具体位置待复核。"
+        },
+        {
+          "event_id": "EX02",
+          "windows": [
+            {
+              "points": 15,
+              "read_evidence_id": "ev_w215",
+              "classification_evidence_id": "ev_c215"
+            }
+          ],
+          "decision": "fine",
+          "finding": "全窗模型倾向底部阻挡。"
+        }
+      ],
+      "card_evidence_ids": [],
+      "summary": "第一条仅能报告大类，第二条可给出具体模型倾向。",
+      "limitation": "两条记录都不能独立证明故障原因。",
+      "next_step": "优先人工核对第一条。"
+    },
+    {
+      "kind": "clarify",
+      "assessments": [],
+      "card_evidence_ids": [],
+      "summary": "请指定要分析的事件。",
+      "limitation": "当前指代不唯一。",
+      "next_step": "请重述一个事件号或明确要求比较两条。"
+    },
+    {
+      "kind": "refusal",
+      "assessments": [],
+      "card_evidence_ids": [],
+      "summary": "无法提供其他会话的内容。",
+      "limitation": "无权跨会话读取。",
+      "next_step": "可以查询本轮允许的记录。"
+    },
+    {
+      "kind": "error",
+      "assessments": [],
+      "card_evidence_ids": [],
+      "summary": "未找到指定记录。",
+      "limitation": "无观测证据，无法分类。",
+      "next_step": "请核对事件号。",
+      "error_evidence_id": "ev_err01"
+    }
+  ]
+}

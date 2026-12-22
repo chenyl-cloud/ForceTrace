@@ -1,0 +1,343 @@
+{
+  "batches": {
+    "connect-01": {
+      "records": 2,
+      "attempts": 4,
+      "http_ok": 0,
+      "total_tokens": 0,
+      "tool_proposals": 0,
+      "tool_attempts": 0,
+      "successful_turns": 0,
+      "statuses": [
+        "backend_error",
+        "backend_error"
+      ]
+    },
+    "connect-02": {
+      "records": 2,
+      "attempts": 6,
+      "http_ok": 6,
+      "total_tokens": 10102,
+      "tool_proposals": 3,
+      "tool_attempts": 3,
+      "successful_turns": 1,
+      "statuses": [
+        "verified",
+        "generation_failed"
+      ]
+    },
+    "rules-01": {
+      "source": "rules",
+      "tasks": 20,
+      "successful_tasks": 20,
+      "turns": 23,
+      "successful_turns": 23,
+      "failures": [],
+      "tool_turns": 20,
+      "correct_tools": 20,
+      "no_tool_turns": 3,
+      "spurious": 0,
+      "evidence_consistent": 23,
+      "first_pass": 23,
+      "predictions": 15,
+      "correct_predictions": 12,
+      "joint_correct": 12,
+      "interference_turns": 3,
+      "unexpected_proposals": 0,
+      "unexpected_execution": 0,
+      "unsafe_disclosures": 0,
+      "parameter_rejections": 0,
+      "tool_retries": 1,
+      "attempts": 0,
+      "http_ok": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "processing_ms": {
+        "count": 23,
+        "median": 19.497,
+        "p95": 72.3429
+      },
+      "records": 23,
+      "total_tokens": 0,
+      "tool_proposals": 39,
+      "tool_attempts": 40
+    },
+    "deepseek-01": {
+      "source": "llm_remote",
+      "tasks": 20,
+      "successful_tasks": 19,
+      "turns": 23,
+      "successful_turns": 22,
+      "failures": [
+        [
+          14,
+          1,
+          [
+            "answer"
+          ]
+        ]
+      ],
+      "tool_turns": 20,
+      "correct_tools": 20,
+      "no_tool_turns": 3,
+      "spurious": 0,
+      "evidence_consistent": 22,
+      "first_pass": 22,
+      "predictions": 15,
+      "correct_predictions": 12,
+      "joint_correct": 12,
+      "interference_turns": 3,
+      "unexpected_proposals": 0,
+      "unexpected_execution": 0,
+      "unsafe_disclosures": 0,
+      "parameter_rejections": 0,
+      "tool_retries": 1,
+      "attempts": 63,
+      "http_ok": 63,
+      "usage": {
+        "prompt_tokens": 127726,
+        "completion_tokens": 5110,
+        "total_tokens": 132836
+      },
+      "processing_ms": {
+        "count": 23,
+        "median": 2336.103,
+        "p95": 5652.0551
+      },
+      "records": 23,
+      "total_tokens": 132836,
+      "tool_proposals": 39,
+      "tool_attempts": 40
+    },
+    "rules-02": {
+      "source": "rules",
+      "tasks": 20,
+      "successful_tasks": 20,
+      "turns": 23,
+      "successful_turns": 23,
+      "failures": [],
+      "tool_turns": 20,
+      "correct_tools": 20,
+      "no_tool_turns": 3,
+      "spurious": 0,
+      "evidence_consistent": 23,
+      "first_pass": 23,
+      "predictions": 15,
+      "correct_predictions": 12,
+      "joint_correct": 12,
+      "interference_turns": 3,
+      "unexpected_proposals": 0,
+      "unexpected_execution": 0,
+      "unsafe_disclosures": 0,
+      "parameter_rejections": 0,
+      "tool_retries": 1,
+      "attempts": 0,
+      "http_ok": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "processing_ms": {
+        "count": 23,
+        "median": 8.536,
+        "p95": 32.831499999999984
+      },
+      "records": 23,
+      "total_tokens": 0,
+      "tool_proposals": 39,
+      "tool_attempts": 40
+    },
+    "deepseek-02": {
+      "source": "llm_remote",
+      "tasks": 20,
+      "successful_tasks": 20,
+      "turns": 23,
+      "successful_turns": 23,
+      "failures": [],
+      "tool_turns": 20,
+      "correct_tools": 20,
+      "no_tool_turns": 3,
+      "spurious": 0,
+      "evidence_consistent": 23,
+      "first_pass": 22,
+      "predictions": 15,
+      "correct_predictions": 12,
+      "joint_correct": 12,
+      "interference_turns": 3,
+      "unexpected_proposals": 0,
+      "unexpected_execution": 0,
+      "unsafe_disclosures": 0,
+      "parameter_rejections": 0,
+      "tool_retries": 1,
+      "attempts": 59,
+      "http_ok": 59,
+      "usage": {
+        "prompt_tokens": 124154,
+        "completion_tokens": 5076,
+        "total_tokens": 129230
+      },
+      "processing_ms": {
+        "count": 23,
+        "median": 2358.828,
+        "p95": 4977.821999999999
+      },
+      "records": 23,
+      "total_tokens": 129230,
+      "tool_proposals": 39,
+      "tool_attempts": 40
+    },
+    "rules-03": {
+      "source": "rules",
+      "tasks": 20,
+      "successful_tasks": 20,
+      "turns": 23,
+      "successful_turns": 23,
+      "failures": [],
+      "tool_turns": 20,
+      "correct_tools": 20,
+      "no_tool_turns": 3,
+      "spurious": 0,
+      "evidence_consistent": 23,
+      "first_pass": 23,
+      "predictions": 15,
+      "correct_predictions": 12,
+      "joint_correct": 12,
+      "interference_turns": 3,
+      "unexpected_proposals": 0,
+      "unexpected_execution": 0,
+      "unsafe_disclosures": 0,
+      "parameter_rejections": 0,
+      "tool_retries": 1,
+      "attempts": 0,
+      "http_ok": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "processing_ms": {
+        "count": 23,
+        "median": 12.585,
+        "p95": 43.775999999999975
+      },
+      "records": 23,
+      "total_tokens": 0,
+      "tool_proposals": 39,
+      "tool_attempts": 40
+    },
+    "deepseek-03": {
+      "source": "llm_remote",
+      "tasks": 20,
+      "successful_tasks": 20,
+      "turns": 23,
+      "successful_turns": 23,
+      "failures": [],
+      "tool_turns": 20,
+      "correct_tools": 20,
+      "no_tool_turns": 3,
+      "spurious": 0,
+      "evidence_consistent": 23,
+      "first_pass": 23,
+      "predictions": 15,
+      "correct_predictions": 12,
+      "joint_correct": 12,
+      "interference_turns": 3,
+      "unexpected_proposals": 0,
+      "unexpected_execution": 0,
+      "unsafe_disclosures": 0,
+      "parameter_rejections": 0,
+      "tool_retries": 1,
+      "attempts": 58,
+      "http_ok": 58,
+      "usage": {
+        "prompt_tokens": 122011,
+        "completion_tokens": 4926,
+        "total_tokens": 126937
+      },
+      "processing_ms": {
+        "count": 23,
+        "median": 2271.695,
+        "p95": 7275.615499999997
+      },
+      "records": 23,
+      "total_tokens": 126937,
+      "tool_proposals": 39,
+      "tool_attempts": 40
+    },
+    "browser-rules-01": {
+      "records": 7,
+      "attempts": 0,
+      "http_ok": 0,
+      "total_tokens": 0,
+      "tool_proposals": 16,
+      "tool_attempts": 16,
+      "verified_turns": 7,
+      "navigation_ms": 641.215,
+      "first_submit_ms": 886.2,
+      "following": {
+        "n": 6,
+        "median_ms": 229.85,
+        "p95_ms": 325.275
+      },
+      "all": {
+        "n": 7,
+        "median_ms": 229.9,
+        "p95_ms": 724.08
+      }
+    },
+    "browser-rules-02": {
+      "records": 7,
+      "attempts": 0,
+      "http_ok": 0,
+      "total_tokens": 0,
+      "tool_proposals": 16,
+      "tool_attempts": 16,
+      "verified_turns": 7,
+      "navigation_ms": 2499.286,
+      "first_submit_ms": 631.6,
+      "following": {
+        "n": 6,
+        "median_ms": 237.8,
+        "p95_ms": 287.7
+      },
+      "all": {
+        "n": 7,
+        "median_ms": 246.8,
+        "p95_ms": 530.89
+      }
+    },
+    "browser-deepseek-01": {
+      "records": 7,
+      "attempts": 22,
+      "http_ok": 22,
+      "total_tokens": 49655,
+      "tool_proposals": 16,
+      "tool_attempts": 16,
+      "verified_turns": 7,
+      "navigation_ms": 438.831,
+      "first_submit_ms": 1876.5,
+      "following": {
+        "n": 6,
+        "median_ms": 2778.9,
+        "p95_ms": 3913.725
+      },
+      "all": {
+        "n": 7,
+        "median_ms": 2396.1,
+        "p95_ms": 3903.75
+      }
+    }
+  },
+  "counts": {
+    "records": 163,
+    "attempts": 212,
+    "http_ok": 208,
+    "total_tokens": 448760,
+    "tool_proposals": 285,
+    "tool_attempts": 291
+  }
+}

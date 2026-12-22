@@ -1,0 +1,146 @@
+{
+  "time": "2026-12-20T08:35:09.722+00:00",
+  "run_id": "8ff5779746128f9b",
+  "task_id": "D2",
+  "session_id": "43c31e5fe5f31c59",
+  "turn_id": "12abb5c37c4c8c51",
+  "user_input": "只看 E7K2 前五点是否齐全,不用判断类别。",
+  "source": "llm_remote",
+  "mode": "development",
+  "fixture": false,
+  "timeout_fixture": false,
+  "scope": {
+    "events": [
+      "E7K2"
+    ],
+    "limit": 5,
+    "classify": false,
+    "followup": false,
+    "quick": false,
+    "block": null
+  },
+  "requested_model": "deepseek-flash",
+  "temperature": 0,
+  "prompt_sha256": "698b31b34aaacf70756394790cf139ebd3463895d0dcbf796fa5d17a22adbf39",
+  "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+  "provider_calls": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1179,
+        "completion_tokens": 57,
+        "total_tokens": 1236
+      },
+      "latency_ms": 712.709
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1420,
+        "completion_tokens": 118,
+        "total_tokens": 1538
+      },
+      "latency_ms": 1178.567
+    }
+  ],
+  "proposals": [
+    {
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 5
+      },
+      "proposal_id": "b07b59b4491b"
+    }
+  ],
+  "calls": [
+    {
+      "time": "2026-12-20T08:35:10.435+00:00",
+      "user_input": "只看 E7K2 前五点是否齐全,不用判断类别。",
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 5
+      },
+      "output_summary": {
+        "event_id": "E7K2",
+        "points": 5,
+        "fetched_points": 5,
+        "window_ref": "link_27f45faf4cf3",
+        "quality": "complete",
+        "summary": {
+          "Fx": {
+            "min": 19,
+            "max": 52,
+            "delta": -29
+          },
+          "Fy": {
+            "min": -5,
+            "max": 13,
+            "delta": 11
+          },
+          "Fz": {
+            "min": -222,
+            "max": -75,
+            "delta": 147
+          },
+          "Tx": {
+            "min": -11,
+            "max": 52,
+            "delta": -58
+          },
+          "Ty": {
+            "min": -39,
+            "max": -11,
+            "delta": 26
+          },
+          "Tz": {
+            "min": -11,
+            "max": 16,
+            "delta": -10
+          }
+        }
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_870b133f",
+      "proposal_id": "b07b59b4491b",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 4.789
+    }
+  ],
+  "drafts": [
+    {
+      "valid": true
+    }
+  ],
+  "answer": {
+    "kind": "assessment",
+    "assessments": [
+      {
+        "event_id": "E7K2",
+        "windows": [
+          {
+            "points": 5,
+            "read_evidence_id": "ev_870b133f",
+            "classification_evidence_id": null
+          }
+        ],
+        "decision": "observed_only",
+        "finding": "前五点数据完整，质量标记为完整。"
+      }
+    ],
+    "card_evidence_ids": [],
+    "summary": "E7K2 前五点数据齐全，未做分类。",
+    "limitation": "仅查看前五点，未覆盖后续窗口。",
+    "next_step": "如需判断类别，可在授权后对完整窗口分类。"
+  },
+  "status": "verified",
+  "processing_ms": 1899.337
+}

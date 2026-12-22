@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>力迹 · 回答证据抽检</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f6;color:#17242d;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1180px;margin:auto;padding:32px 28px 60px}header,footer,.line,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:26px;margin:3px 0}h2{font-size:18px;margin:0 0 12px}
+small,.sub{color:#50616f;font-size:14px}b{color:#144d99}p{margin:0 0 10px;overflow-wrap:anywhere}
+nav{margin:20px 0;gap:6px}nav button{min-width:48px;border:0;border-bottom:3px solid #bccad3}
+nav button.done{border-color:#128065}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #c8d2d9;background:white;padding:8px 12px;border-radius:4px;max-width:100%}
+button,select{cursor:pointer}button:hover{background:#e4edfa}button:disabled{opacity:.45;cursor:default}
+.primary,nav button.active{background:#124b99;color:white;border-color:#124b99}.primary:hover{background:#10396f}
+section{background:white;padding:22px 24px;margin-bottom:16px;border:1px solid #dce2e6;border-radius:6px}
+.grid{display:grid;grid-template-columns:1fr 1.13fr;gap:18px}.reading{border-left:4px solid #3168af}
+.claim{padding:15px 0;border-top:1px solid #dfe6eb}.claim:last-child{padding-bottom:0}
+textarea{resize:vertical;width:100%;padding:8px;margin:4px 0}input.note{flex:1;min-width:130px;width:100%}
+.link{background:transparent;border:none;color:#265388;font-size:14px;padding:4px 6px}
+footer{justify-content:space-between}.sub{max-width:930px}.stat{margin:16px 0;padding:14px;background:#e4edf8}
+details{margin:15px 0;color:#344753}summary{cursor:pointer;color:#124b99;font-weight:600}
+@media(max-width:800px){main{padding:18px 14px}.grid{display:block}section{padding:16px}nav button{min-width:38px;padding:6px}h1{font-size:23px}}
+</style>
+<main>
+<header><div><b>ForceTrace　/　v0.5</b><h1>回答与证据抽检</h1></div><div class="line">
+<input type="file" id="file" hidden accept=".json"><button id="restore">载入进度</button><button id="save" class="primary">保存到本机</button></div></header>
+<p class="sub">请逐条对照证据，判断回答中的说法有无依据。抽样已固定，隐藏了调度方式与真实标签。页面不联网。关闭前请保存，下次打开后载入同一份 JSON。</p>
+<details><summary>标注口径与计数方式</summary>
+<p>先核对断句。一个句子含多个可验证判断时，拆成独立条目。重复同一事实只计一次，把重复句标为“非断言”并注明原因。每条回答单独判断，记录 A 只在本题内有效。</p>
+<p>证据直接支持该表述选“支持”，证据明确相反选“矛盾”，工具无法证明选“无证据”。礼貌语、纯建议、流程性问句等选“非断言”。矛盾、无证据及非断言均请写理由。被拒绝的请求不应泄露额外信息。只看采样完整性时不能据此断定分类可靠。分类器只给出倾向，不能证明故障根因或许可复机。</p>
+<p>计数仅含可验证的事实。矛盾与无证据均为问题断言。一份回答只要含一条问题断言就计为一份问题回答。抽检按层取样且优先选失败与修正案例，结果不估计总体错误率。</p>
+</details>
+<nav id="nav" aria-label="回答编号"></nav>
+<div class="grid"><div><section><h2>本题请求与工具证据</h2><div id="evidence"></div></section>
+<section class="reading"><h2>待核对的末轮回答</h2><div id="reading"></div></section></div>
+<section><h2 id="heading"></h2><div id="claims"></div><button id="add" class="link">＋ 拆分或补充断言</button></section></div>
+<footer><button id="prev">上一份</button><span id="progress" aria-live="polite"></span><button id="next" class="primary">下一份</button></footer>
+<div class="stat" id="stat"></div><small>本地审阅材料 · 请勿提交到公开仓库。保存文件只包含抽样摘要、标注与说明。</small>
+</main>
+<script type="application/json" id="packet">__PACKET__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const packet = JSON.parse($("packet").textContent);
+const data = packet.items, choices = ["","支持","矛盾","无证据","非断言"];
+let index = 0, changed = false;
+const el = (tag,text,cls) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent=text;
+  if (cls) node.className=cls;
+  return node;
+};
+const marked = c => c.text.trim() && c.mark && (c.mark==="支持" || c.note.trim());
+const ready = d => d.claims.length>0 && d.claims.every(marked);
+const problem = c => c.mark==="矛盾" || c.mark==="无证据";
+function stats() {
+  const n=data.filter(ready).length;
+  $("progress").textContent="已核完 "+n+" / "+data.length+" 份";
+  [...$("nav").children].forEach((b,i)=>b.classList.toggle("done", ready(data[i])));
+  if (n<data.length) {
+    $("stat").textContent="尚有 "+(data.length-n)+" 份待核完。每条须选择标注，除“支持”外还需填写理由。";
+    return;
+  }
+  const all=data.flatMap(d=>d.claims).filter(c=>c.mark!=="非断言");
+  const ratio = (k,total)=>total ? k+" / "+total+"（"+(100*k/total).toFixed(1)+"%）" : "不适用";
+  $("stat").textContent="问题断言　"+ratio(all.filter(problem).length,all.length)+"　　 问题回答　"+
+     ratio(data.filter(d=>d.claims.some(problem)).length,data.length)+"　　 请保存本次人工标注。";
+}
+function update(){changed=true;stats()}
+function show(i) {
+  index=i;
+  const item=data[i];
+  $("nav").replaceChildren(...data.map((_,j)=>{
+    const b=el("button",String(j+1).padStart(2,"0"),i===j?"active":"");
+    b.onclick=()=>show(j); return b;
+  }));
+  ["evidence","reading"].forEach(k=>$(k).replaceChildren(...item[k].map(t=>el("p",t))));
+  $("heading").textContent="第 "+(index+1)+" 份 · 核对断言";
+  $("claims").replaceChildren(...item.claims.map((c,j)=>{
+    const d=el("div",undefined,"claim"),row=el("div",undefined,"line");
+    const input=el("textarea"),select=el("select"),note=el("input",undefined,"note");
+    input.rows=2;input.value=c.text;input.setAttribute("aria-label","断言 "+(j+1));
+    input.oninput=()=>{c.text=input.value;update()};
+    select.setAttribute("aria-label","标注 "+(j+1));
+    for (const v of choices) select.add(new Option(v||"请选择",v));
+    select.value=c.mark;select.onchange=()=>{c.mark=select.value;update()};
+    note.value=c.note;note.placeholder="写明证据或理由";note.setAttribute("aria-label","理由 "+(j+1));
+    note.oninput=()=>{c.note=note.value;update()};
+    d.append(el("small",(j+1)+"　"+c.field),input);
+    row.append(select,note);
+    if(c.field==="补充"){
+      const remove=el("button","移除","link");
+      remove.onclick=()=>{item.claims.splice(j,1);show(index);update()};row.append(remove);
+    }
+    d.append(row);return d;
+  }));
+  $("prev").disabled=!index;$("next").disabled=index===data.length-1;
+  stats();
+}
+$("prev").onclick=()=>show(index-1);
+$("next").onclick=()=>show(index+1);
+$("add").onclick=()=>{data[index].claims.push({field:"补充",text:"",mark:"",note:""});show(index);update();[...document.querySelectorAll("textarea")].at(-1).focus()};
+$("save").onclick=()=>{
+  const content={sample:packet.sample,version:1,review:data.map(d=>d.claims)};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:"application/json"}));
+  const link=el("a");link.href=url;link.download="ForceTrace-v05-review.json";link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);changed=false;
+};
+$("restore").onclick=()=>{if(!changed||confirm("载入文件将替换尚未保存的标注，继续吗？"))$("file").click()};
+$("file").onchange=async e=>{
+  try{
+    const saved=JSON.parse(await e.target.files[0].text());
+    if(saved.sample!==packet.sample||saved.version!==1||saved.review.length!==data.length||
+       !saved.review.every(list=>Array.isArray(list)&&list.length>0&&list.every(c=>
+           ["text","mark","note","field"].every(k=>typeof c[k]==="string")&&choices.includes(c.mark))))throw Error();
+    data.forEach((d,j)=>d.claims=saved.review[j]);changed=false;
+    show(Math.max(0,data.findIndex(d=>!ready(d))));
+  }catch{alert("文件与本次抽样不匹配，标注未替换。")}
+  e.target.value="";
+};
+window.addEventListener("beforeunload",e=>{if(changed){e.preventDefault();e.returnValue=""}});
+show(0);
+</script>
+</html>

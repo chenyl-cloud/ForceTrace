@@ -1,0 +1,22 @@
+{
+  "dataset": {
+    "version": "uci-lp5-v1",
+    "source": "https://archive.ics.uci.edu/dataset/138/robot+execution+failures",
+    "text": "UCI Robot Execution Failures 的 LP5 记录持件运动。检测后立即开始采集，每条记录覆盖 315 ms，含 15 个等间隔采样点。每点包含力 Fx、Fy、Fz 和力矩 Tx、Ty、Tz，共 6 个通道。"
+  },
+  "labels": {
+    "version": "uci-lp5-v1",
+    "source": "https://archive.ics.uci.edu/static/public/138/robot+execution+failures.zip",
+    "text": "LP5 的五类标签为底部碰撞、底部阻挡、工件碰撞、工具端碰撞和正常。本项目把底部、工件、工具端三种碰撞合并为碰撞大类。底部阻挡单列。标签不能证明物理原因。"
+  },
+  "limits": {
+    "version": "dev-scope-v2",
+    "source": "ForceTrace 开发协议 · docs/PROTOCOL.md §1",
+    "text": "仅供检测后离线复盘。短窗或单条记录不能确定根因，也不能预测检测前情况。本系统不能保证设备安全，不能作为复机许可的依据。设备与批次独立性未知，数据说明未标注读数的物理单位。"
+  },
+  "policy": {
+    "version": "dev-v1.0-expand030-fine030-card3",
+    "source": "ForceTrace 开发协议 · docs/PROTOCOL.md §2",
+    "text": "力迹开发版联调规则。快速初筛前 5 点的前两名分差小于 0.30 且授权足够时可补全，受限时只报告初筛。15 点时，细类和大类首位唯一且一致、细类分差至少 0.30 方可报告细类倾向。否则若碰撞大类唯一居首、合计得分至少 0.50 且大类分差至少 0.15，只报碰撞倾向，位置待复核。其余转人工复核。这些阈值由力迹项目设定，尚未冻结，具体版本以项目开发协议为准。"
+  }
+}

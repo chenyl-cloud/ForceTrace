@@ -1,0 +1,30 @@
+name: Verify research release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: Developer data and archived evidence
+    runs-on: macos-15
+    timeout-minutes: 20
+    env:
+      UV_PYTHON: "3.13.12"
+      UV_NO_PROGRESS: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install uv
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uv-tools"
+          "$RUNNER_TEMP/uv-tools/bin/python" -m pip install --disable-pip-version-check uv==0.11.28
+          echo "$RUNNER_TEMP/uv-tools/bin" >> "$GITHUB_PATH"
+      - name: Verify locked environment, checks and refit
+        run: sh scripts/verify_release.sh

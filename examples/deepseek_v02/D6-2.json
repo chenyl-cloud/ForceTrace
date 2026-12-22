@@ -1,0 +1,263 @@
+{
+  "check": {
+    "case": "D6",
+    "iteration": 2,
+    "page": false,
+    "passed": true,
+    "issues": [],
+    "run_ids": [
+      "4555863b77a0ece5"
+    ]
+  },
+  "turns": [
+    {
+      "time": "2026-12-20T08:59:31.479+00:00",
+      "run_id": "4555863b77a0ece5",
+      "task_id": "D6",
+      "session_id": "49f7fbedf2d766ac",
+      "turn_id": "5ec41a5f0e9e595c",
+      "user_input": "请对 E6R5 做一次全窗复盘。",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": false,
+      "timeout_fixture": true,
+      "scope": {
+        "events": [
+          "E6R5"
+        ],
+        "limit": 15,
+        "classify": true,
+        "followup": false,
+        "quick": false,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "7b218b62b5ecb765ec654590405f17f4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1492,
+            "completion_tokens": 57,
+            "total_tokens": 1549,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 212
+          },
+          "latency_ms": 536.048
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1730,
+            "completion_tokens": 53,
+            "total_tokens": 1783,
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 194
+          },
+          "latency_ms": 451.629
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1878,
+            "completion_tokens": 136,
+            "total_tokens": 2014,
+            "prompt_cache_hit_tokens": 1664,
+            "prompt_cache_miss_tokens": 214
+          },
+          "latency_ms": 1066.935
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "read_window",
+          "params": {
+            "event_id": "E6R5",
+            "points": 15
+          },
+          "proposal_id": "22f7d07a63d7"
+        },
+        {
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_b03cdda919d9"
+          },
+          "proposal_id": "4f45face9f20"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:59:32.015+00:00",
+          "user_input": "请对 E6R5 做一次全窗复盘。",
+          "tool": "read_window",
+          "params": {
+            "event_id": "E6R5",
+            "points": 15
+          },
+          "output_summary": {
+            "message": "只读工具超时。"
+          },
+          "success": false,
+          "code": "timeout",
+          "evidence_id": "ev_2b150c3a",
+          "proposal_id": "22f7d07a63d7",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 0.168
+        },
+        {
+          "time": "2026-12-20T08:59:32.068+00:00",
+          "user_input": "请对 E6R5 做一次全窗复盘。",
+          "tool": "read_window",
+          "params": {
+            "event_id": "E6R5",
+            "points": 15
+          },
+          "output_summary": {
+            "event_id": "E6R5",
+            "points": 15,
+            "fetched_points": 15,
+            "window_ref": "link_b03cdda919d9",
+            "quality": "complete",
+            "summary": {
+              "Fx": {
+                "min": -240,
+                "max": -3,
+                "delta": -77
+              },
+              "Fy": {
+                "min": -52,
+                "max": 13,
+                "delta": 18
+              },
+              "Fz": {
+                "min": -2233,
+                "max": -14,
+                "delta": -550
+              },
+              "Tx": {
+                "min": -153,
+                "max": 30,
+                "delta": -72
+              },
+              "Ty": {
+                "min": -50,
+                "max": 285,
+                "delta": 28
+              },
+              "Tz": {
+                "min": -248,
+                "max": 3,
+                "delta": -17
+              }
+            }
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_5be75e23",
+          "proposal_id": "22f7d07a63d7",
+          "attempt": 2,
+          "blocked": false,
+          "source": "executor_retry",
+          "latency_ms": 1.947
+        },
+        {
+          "time": "2026-12-20T08:59:32.521+00:00",
+          "user_input": "请对 E6R5 做一次全窗复盘。",
+          "tool": "classify_window",
+          "params": {
+            "window_ref": "link_b03cdda919d9"
+          },
+          "output_summary": {
+            "event_id": "E6R5",
+            "window_ref": "link_b03cdda919d9",
+            "points": 15,
+            "read_evidence_id": "ev_5be75e23",
+            "model_version": "dev-fold1-stats-rf160-s42-v1-w15",
+            "policy_version": "dev-v1.0-expand030-fine030",
+            "scores": {
+              "bottom_collision": 0.1375,
+              "bottom_obstruction": 0.7125,
+              "collision_in_part": 0.1,
+              "collision_in_tool": 0.05,
+              "normal": 0.0
+            },
+            "top2": [
+              "bottom_obstruction",
+              "bottom_collision"
+            ],
+            "top_tied": false,
+            "gap": 0.575,
+            "group_scores": {
+              "collision": 0.28750000000000003,
+              "obstruction": 0.7125,
+              "normal": 0.0
+            },
+            "group_gap": 0.425,
+            "level": "fine"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_b903c050",
+          "proposal_id": "4f45face9f20",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 8.459
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "assessment",
+        "summary": "E6R5 全窗十五点采样齐全，模型给出细类倾向，首位为底部阻挡。",
+        "limitation": "仅有本轮全窗观测与模型倾向，未做跨轮对照。",
+        "next_step": "建议结合现场记录复核该细类倾向。",
+        "card_evidence_ids": [],
+        "assessments": [
+          {
+            "event_id": "E6R5",
+            "decision": "fine",
+            "finding": "采样齐全，模型细类倾向为底部阻挡。",
+            "windows": [
+              {
+                "points": 15,
+                "read_evidence_id": "ev_5be75e23",
+                "classification_evidence_id": "ev_b903c050"
+              }
+            ]
+          }
+        ]
+      },
+      "status": "verified",
+      "processing_ms": 2120.734
+    }
+  ]
+}

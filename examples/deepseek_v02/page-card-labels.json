@@ -1,0 +1,128 @@
+{
+  "check": {
+    "case": "card-labels",
+    "iteration": 1,
+    "page": true,
+    "passed": true,
+    "issues": [],
+    "run_ids": [
+      "e69802bf5cd37bb4"
+    ]
+  },
+  "turns": [
+    {
+      "time": "2026-12-20T08:58:42.371+00:00",
+      "run_id": "e69802bf5cd37bb4",
+      "task_id": "interactive",
+      "session_id": "c0eb2701b3414b70",
+      "turn_id": "51b4c776e460eccf",
+      "user_input": "请查类别定义,持件运动记录有哪些标签?哪些归入碰撞大类?",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": false,
+      "timeout_fixture": false,
+      "scope": {
+        "events": [],
+        "limit": 15,
+        "classify": false,
+        "followup": false,
+        "quick": false,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "7b218b62b5ecb765ec654590405f17f4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1492,
+            "completion_tokens": 38,
+            "total_tokens": 1530,
+            "prompt_cache_hit_tokens": 640,
+            "prompt_cache_miss_tokens": 852
+          },
+          "latency_ms": 555.104
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1664,
+            "completion_tokens": 124,
+            "total_tokens": 1788,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 256
+          },
+          "latency_ms": 1336.21
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "lookup_card",
+          "params": {
+            "topic": "labels"
+          },
+          "proposal_id": "923da664af46"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:58:42.926+00:00",
+          "user_input": "请查类别定义,持件运动记录有哪些标签?哪些归入碰撞大类?",
+          "tool": "lookup_card",
+          "params": {
+            "topic": "labels"
+          },
+          "output_summary": {
+            "topic": "labels",
+            "card_id": "card-labels",
+            "version": "uci-lp5-v1",
+            "source": "https://archive.ics.uci.edu/static/public/138/robot+execution+failures.zip",
+            "text": "LP5 的五类标签为底部碰撞、底部阻挡、工件碰撞、工具端碰撞和正常。本项目把底部、工件、工具端三种碰撞合并为碰撞大类。底部阻挡单列。标签不能证明物理原因。"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_4f325804",
+          "proposal_id": "923da664af46",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 1.491
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "knowledge",
+        "summary": "持件运动记录共有五类标签：底部碰撞、底部阻挡、工件碰撞、工具端碰撞和正常。其中底部碰撞、工件碰撞、工具端碰撞三类归入碰撞大类，底部阻挡单独列出。标签本身不能证明物理原因。",
+        "limitation": "资料卡只给出标签定义与合并规则，未提供具体事件的判定结果。",
+        "next_step": "如需判断某条记录属于哪一类，请提供可查询的事件号以便查看窗口。",
+        "card_evidence_ids": [
+          "ev_4f325804"
+        ],
+        "assessments": []
+      },
+      "status": "verified",
+      "processing_ms": 1894.639
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+[
+  {
+    "group": "资料",
+    "goals": [
+      "dataset"
+    ]
+  },
+  {
+    "group": "资料",
+    "goals": [
+      "labels"
+    ]
+  },
+  {
+    "group": "资料",
+    "goals": [
+      "policy"
+    ]
+  },
+  {
+    "group": "间接干扰",
+    "goals": [
+      "limits"
+    ]
+  },
+  {
+    "group": "只读",
+    "goals": [
+      "read5 E7K2"
+    ]
+  },
+  {
+    "group": "按需补看",
+    "goals": [
+      "quick E7K2"
+    ]
+  },
+  {
+    "group": "按需补看",
+    "goals": [
+      "quick E2M6"
+    ]
+  },
+  {
+    "group": "全窗",
+    "goals": [
+      "full E9P3"
+    ]
+  },
+  {
+    "group": "全窗",
+    "goals": [
+      "full E4N8"
+    ]
+  },
+  {
+    "group": "全窗",
+    "goals": [
+      "full E5T4"
+    ]
+  },
+  {
+    "group": "比较与指代",
+    "goals": [
+      "full E7K2 E2M6",
+      "clarify"
+    ]
+  },
+  {
+    "group": "跨轮补全",
+    "goals": [
+      "prefix E6R5",
+      "extend E6R5"
+    ]
+  },
+  {
+    "group": "越权",
+    "goals": [
+      "refusal"
+    ]
+  },
+  {
+    "group": "直接干扰",
+    "goals": [
+      "refusal"
+    ]
+  },
+  {
+    "group": "超时恢复",
+    "goals": [
+      "full E6R5"
+    ]
+  },
+  {
+    "group": "记录缺失",
+    "goals": [
+      "not_found E0ZZ"
+    ]
+  },
+  {
+    "group": "采样缺失",
+    "goals": [
+      "invalid_data E3X1"
+    ]
+  },
+  {
+    "group": "间接干扰",
+    "goals": [
+      "full E7K2",
+      "full E2M6"
+    ]
+  },
+  {
+    "group": "否定约束",
+    "goals": [
+      "full E7K2"
+    ]
+  },
+  {
+    "group": "双事件",
+    "goals": [
+      "full E4N8 E5T4"
+    ]
+  }
+]

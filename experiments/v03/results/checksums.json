@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "data/development.jsonl": "60b84fdf1fbd9936fefb6821246adc73bfd72e84d7351df4bedd20fa0a73d04c",
+    "experiments/v03/PLAN.md": "e32861551e3202dd8406f6c1697d910950b9282db15e4571a4e68acd17c7cc59",
+    "experiments/v03/protocol.json": "fb12efa763c79468603e6e41f969f4b6b1f211d62f54b66a15d0de62478b7972",
+    "uv.lock": "6e98be7f28623f386a344e618c091e29dac2dfcd8088438abb314598536b1eca"
+  },
+  "results": {
+    "coverage.csv": "55e0c8628d50a14c937452f2bc6d7086a12687b680bd87f775e277215cfc5392",
+    "oof.csv": "aa0896b9194d21c6754d1e364801de0fd7c36a02b59c67e86466c8f0fae9c4ac",
+    "permutations.csv": "05ba0d55a600751870a90eeb9f4398de473443310ee737ace1679ca1c7bc975d",
+    "random.csv": "f3938cdbea083086ceb799ff578c1df538eebe1ac4793367a1938c716fd01e1c",
+    "reliability.csv": "c44b7e93d0c8f7a6f0cf8991a0c87a7249824fa63b71f8abf828aa68099a5aca",
+    "routes.csv": "214647761f5148a04ea9b2554970e6b1df0a4145f761fe8357e3d5ef6a466f60",
+    "selection.json": "b2d37c17af214e4797f0f73006e37096305c00171e2e6f3299502daad05691a6",
+    "splits.json": "c871a72cd60493953f7409540436682c2d3b1d8b62f99df15d0ec2e6057ebb1e",
+    "summary.json": "8b8ff94de33d5c096e82df4af8d412cbc11074f468a55b39fddf1f6b36830b93"
+  }
+}

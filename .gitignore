@@ -1,0 +1,69 @@
+# Local secrets and machine-specific credentials
+.env
+.env.*
+!.env.example
+.envrc
+**/.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+
+# Personal assistant state, overrides, editor settings and local tools
+AGENTS.override.md
+AGENTS.local.md
+CLAUDE.local.md
+.codex/
+.claude/
+.gemini/
+.cursor/
+.agents/
+.mcp.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python environments, builds and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Restricted inputs, local databases and private execution outputs
+/private/
+/data/raw/
+/data/processed/
+/data/restricted/
+/runs/
+/artifacts/
+/submission/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.joblib
+*.pkl
+*.gguf
+*.safetensors
+*.mp4
+*.mov
+*.zip
+
+# Keep source, approved simulation fixtures, contracts, lockfiles,
+# experiment manifests and reviewed results under version control.
+
+/.uv-cache/
+/.project-local/

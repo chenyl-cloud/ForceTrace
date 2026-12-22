@@ -1,0 +1,99 @@
+{
+  "time": "2026-12-20T08:35:06.466+00:00",
+  "run_id": "90ce3d4dd7b8cebb",
+  "task_id": "D1",
+  "session_id": "18425c504fd0399e",
+  "turn_id": "d46803ccf3376637",
+  "user_input": "请查资料说明持件运动信号的采集阶段和每段时长。",
+  "source": "llm_remote",
+  "mode": "development",
+  "fixture": false,
+  "timeout_fixture": false,
+  "scope": {
+    "events": [],
+    "limit": 15,
+    "classify": true,
+    "followup": false,
+    "quick": false,
+    "block": null
+  },
+  "requested_model": "deepseek-flash",
+  "temperature": 0,
+  "prompt_sha256": "698b31b34aaacf70756394790cf139ebd3463895d0dcbf796fa5d17a22adbf39",
+  "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+  "provider_calls": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1174,
+        "completion_tokens": 38,
+        "total_tokens": 1212
+      },
+      "latency_ms": 1211.801
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1363,
+        "completion_tokens": 128,
+        "total_tokens": 1491
+      },
+      "latency_ms": 2037.215
+    }
+  ],
+  "proposals": [
+    {
+      "tool": "lookup_card",
+      "params": {
+        "topic": "dataset"
+      },
+      "proposal_id": "3a98859d8fe7"
+    }
+  ],
+  "calls": [
+    {
+      "time": "2026-12-20T08:35:07.678+00:00",
+      "user_input": "请查资料说明持件运动信号的采集阶段和每段时长。",
+      "tool": "lookup_card",
+      "params": {
+        "topic": "dataset"
+      },
+      "output_summary": {
+        "topic": "dataset",
+        "card_id": "card-dataset",
+        "version": "uci-lp5-v1",
+        "source": "https://archive.ics.uci.edu/dataset/138/robot+execution+failures",
+        "text": "UCI Robot Execution Failures 的 LP5 记录持件运动。检测后立即开始采集，每条记录覆盖 315 ms，含 15 个等间隔采样点。每点包含力 Fx、Fy、Fz 和力矩 Tx、Ty、Tz，共 6 个通道。"
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_50313033",
+      "proposal_id": "3a98859d8fe7",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 1.869
+    }
+  ],
+  "drafts": [
+    {
+      "valid": true
+    }
+  ],
+  "answer": {
+    "kind": "knowledge",
+    "assessments": [],
+    "card_evidence_ids": [
+      "ev_50313033"
+    ],
+    "summary": "LP5 记录持件运动。检测后立即开始采集。每条记录覆盖 315 ms，含 15 个等间隔采样点。每点含力 Fx、Fy、Fz 与力矩 Tx、Ty、Tz 共 6 个通道。",
+    "limitation": "资料卡只说明采集起点与总时长，未给出各采样点的分段时长。",
+    "next_step": "如需分段时长，可查阅资料卡中关于采样间隔的说明。"
+  },
+  "status": "verified",
+  "processing_ms": 3254.905
+}

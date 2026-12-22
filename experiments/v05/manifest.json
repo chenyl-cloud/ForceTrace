@@ -1,0 +1,15 @@
+{
+  "id": "lp5-independent-v05-01",
+  "public": {
+    "PLAN.md": "0cb758670f2a55e805790faef035b884eb16c757608e51b17a6aa8156e3ecf54",
+    "deepseek.json": "78c448a5faf82b5eac2904df3f9e591ae2f7eac0aea06ea176b0635c4fa577ae",
+    "evidence.json": "d8bfba2ca51388a62359aac940d79f96279d93d6196dbced2b2840fbaee5edca",
+    "freeze.json": "0f9c47f5e3dd9547a31ad23ee2aacd27759f9e1f27034044a0137b0b4eb4fd0d",
+    "opened.json": "0fd70df6e6747d34a729d87ff43762117172c20c6a6ed785e666f1c6e7dc9325",
+    "refit.json": "e01634c9f3221da221260afa315bdd32f0c5a5445604bd34e513c6d77d0c6bb2",
+    "rules.json": "ef292f52a918df40838abb97442a20410d626009021140a08fa8cd9a02161a91",
+    "summary.json": "441e6b715bba7c729a4d73f5dc2eb2e14d7ce1b8d90b5e7e01708999aba2d8bb",
+    "turns.csv": "8c384fecf9a8e335df0baab9bbbf87f15ae239dc4bce8daccecf9d58be220840"
+  },
+  "sample": "0a2c24936cc7917ecb6dce6b9ffb641cd832a8bf09450b6dcf765dd708afa584"
+}

@@ -1,0 +1,14 @@
+ForceTrace
+Copyright (c) 2026 ForceTrace contributors. All rights reserved.
+
+The original software and documentation are maintained in a private
+repository. This notice grants no open-source license. Contact the repository
+owner before redistribution or use outside the authorized project.
+
+Third-party materials remain under their own terms. In particular, the data
+in data/development.jsonl are adapted from Robot Execution Failures by
+L. Lopes and L. Camarinha-Matos, UCI Machine Learning Repository,
+https://doi.org/10.24432/C5M89N. The data are licensed under Creative
+Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/.
+See data/README.md for the transformations and attribution. The restrictions
+above do not apply to material licensed by third parties.

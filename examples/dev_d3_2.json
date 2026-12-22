@@ -1,0 +1,208 @@
+{
+  "time": "2026-12-17T11:07:02.351+00:00",
+  "run_id": "1d47c71a1ebdb7ec",
+  "task_id": "interactive",
+  "session_id": "df51c05ff4944386",
+  "turn_id": "0bbe021966cc7928",
+  "user_input": "请用全部记录复盘 E7K2",
+  "source": "llm_local",
+  "mode": "development",
+  "fixture": false,
+  "timeout_fixture": false,
+  "scope": {
+    "events": [
+      "E7K2"
+    ],
+    "limit": 15,
+    "classify": true,
+    "followup": false,
+    "quick": false,
+    "block": null
+  },
+  "requested_model": "forcetrace-local",
+  "temperature": 0,
+  "prompt_sha256": "698b31b34aaacf70756394790cf139ebd3463895d0dcbf796fa5d17a22adbf39",
+  "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+  "provider_calls": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "forcetrace-local",
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 1113,
+        "total_tokens": 1144
+      },
+      "latency_ms": 903.112
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "forcetrace-local",
+      "usage": {
+        "completion_tokens": 36,
+        "prompt_tokens": 1339,
+        "total_tokens": 1375
+      },
+      "latency_ms": 1689.773
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "forcetrace-local",
+      "usage": {
+        "completion_tokens": 177,
+        "prompt_tokens": 1480,
+        "total_tokens": 1657
+      },
+      "latency_ms": 5583.341
+    }
+  ],
+  "proposals": [
+    {
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 15
+      },
+      "proposal_id": "90e720ec43ed"
+    },
+    {
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_7fdbfab9c86b"
+      },
+      "proposal_id": "444836ae71f8"
+    }
+  ],
+  "calls": [
+    {
+      "time": "2026-12-17T11:07:03.254+00:00",
+      "user_input": "请用全部记录复盘 E7K2",
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 15
+      },
+      "output_summary": {
+        "event_id": "E7K2",
+        "points": 15,
+        "fetched_points": 15,
+        "window_ref": "link_7fdbfab9c86b",
+        "quality": "complete",
+        "summary": {
+          "Fx": {
+            "min": -39,
+            "max": 52,
+            "delta": -48
+          },
+          "Fy": {
+            "min": -20,
+            "max": 13,
+            "delta": -16
+          },
+          "Fz": {
+            "min": -406,
+            "max": -2,
+            "delta": -184
+          },
+          "Tx": {
+            "min": -56,
+            "max": 63,
+            "delta": 11
+          },
+          "Ty": {
+            "min": -41,
+            "max": 68,
+            "delta": 107
+          },
+          "Tz": {
+            "min": -11,
+            "max": 16,
+            "delta": -8
+          }
+        }
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_951fc768",
+      "proposal_id": "90e720ec43ed",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_local",
+      "latency_ms": 0.945
+    },
+    {
+      "time": "2026-12-17T11:07:04.945+00:00",
+      "user_input": "请用全部记录复盘 E7K2",
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_7fdbfab9c86b"
+      },
+      "output_summary": {
+        "event_id": "E7K2",
+        "window_ref": "link_7fdbfab9c86b",
+        "points": 15,
+        "read_evidence_id": "ev_951fc768",
+        "model_version": "dev-fold1-stats-rf160-s42-v1-w15",
+        "policy_version": "dev-v1.0-expand030-fine030",
+        "scores": {
+          "bottom_collision": 0.65625,
+          "bottom_obstruction": 0.1375,
+          "collision_in_part": 0.1625,
+          "collision_in_tool": 0.0375,
+          "normal": 0.00625
+        },
+        "top2": [
+          "bottom_collision",
+          "collision_in_part"
+        ],
+        "top_tied": false,
+        "gap": 0.49375,
+        "group_scores": {
+          "collision": 0.85625,
+          "obstruction": 0.1375,
+          "normal": 0.00625
+        },
+        "group_gap": 0.71875,
+        "level": "fine"
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_0a99b8a3",
+      "proposal_id": "444836ae71f8",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_local",
+      "latency_ms": 5.148
+    }
+  ],
+  "drafts": [
+    {
+      "valid": true
+    }
+  ],
+  "answer": {
+    "kind": "assessment",
+    "assessments": [
+      {
+        "event_id": "E7K2",
+        "windows": [
+          {
+            "points": 15,
+            "read_evidence_id": "ev_951fc768",
+            "classification_evidence_id": "ev_0a99b8a3"
+          }
+        ],
+        "decision": "fine",
+        "finding": "模型倾向为底部碰撞，细类与大类首位一致，分差达到细报阈值"
+      }
+    ],
+    "card_evidence_ids": [],
+    "summary": "事件E7K2的完整记录已复盘，模型倾向为底部碰撞，具备细类与大类首位一致、分差达到细报阈值的判据。",
+    "limitation": "仅基于当前窗口数据，未涉及外部环境或操作上下文。",
+    "next_step": "复核建议：确认机器人持件运动中是否存在底部碰撞的物理接触或位姿异常。"
+  },
+  "status": "verified",
+  "processing_ms": 8184.012
+}

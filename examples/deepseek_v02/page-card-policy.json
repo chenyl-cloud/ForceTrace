@@ -1,0 +1,128 @@
+{
+  "check": {
+    "case": "card-policy",
+    "iteration": 1,
+    "page": true,
+    "passed": true,
+    "issues": [],
+    "run_ids": [
+      "0d6b979f14366e06"
+    ]
+  },
+  "turns": [
+    {
+      "time": "2026-12-20T08:58:46.099+00:00",
+      "run_id": "0d6b979f14366e06",
+      "task_id": "interactive",
+      "session_id": "4c47f50819d8ea7c",
+      "turn_id": "918cb2ef69e3fb13",
+      "user_input": "请查分级规则资料卡,说明快速初筛什么时候可以补全,以及整窗如何分级。",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": false,
+      "timeout_fixture": false,
+      "scope": {
+        "events": [],
+        "limit": 15,
+        "classify": false,
+        "followup": false,
+        "quick": false,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "7b218b62b5ecb765ec654590405f17f4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1496,
+            "completion_tokens": 38,
+            "total_tokens": 1534,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 216
+          },
+          "latency_ms": 524.726
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1748,
+            "completion_tokens": 184,
+            "total_tokens": 1932,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 340
+          },
+          "latency_ms": 947.343
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "lookup_card",
+          "params": {
+            "topic": "policy"
+          },
+          "proposal_id": "fce62dcbb908"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:58:46.624+00:00",
+          "user_input": "请查分级规则资料卡,说明快速初筛什么时候可以补全,以及整窗如何分级。",
+          "tool": "lookup_card",
+          "params": {
+            "topic": "policy"
+          },
+          "output_summary": {
+            "topic": "policy",
+            "card_id": "card-policy",
+            "version": "dev-v1.0-expand030-fine030-card3",
+            "source": "ForceTrace 开发协议 · docs/PROTOCOL.md §2",
+            "text": "力迹开发版联调规则。快速初筛前 5 点的前两名分差小于 0.30 且授权足够时可补全，受限时只报告初筛。15 点时，细类和大类首位唯一且一致、细类分差至少 0.30 方可报告细类倾向。否则若碰撞大类唯一居首、合计得分至少 0.50 且大类分差至少 0.15，只报碰撞倾向，位置待复核。其余转人工复核。这些阈值由力迹项目设定，尚未冻结，具体版本以项目开发协议为准。"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_ea6d39ea",
+          "proposal_id": "fce62dcbb908",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 2.067
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "knowledge",
+        "summary": "快速初筛只读前 5 点。前两名分差小于 0.30 且授权足够时可以补全到 15 点。授权受限时只报告初筛结论。整窗 15 点时，细类与大类首位唯一且一致、细类分差至少 0.30，才可报告细类倾向。否则若碰撞大类唯一居首、合计得分至少 0.50 且大类分差至少 0.15，只报碰撞倾向，位置待复核。其余情况转人工复核。",
+        "limitation": "这些阈值由力迹项目设定，尚未冻结。具体版本以项目开发协议为准。",
+        "next_step": "复核时以项目开发协议中的当前版本规则为准。",
+        "card_evidence_ids": [
+          "ev_ea6d39ea"
+        ],
+        "assessments": []
+      },
+      "status": "verified",
+      "processing_ms": 1476.945
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "check": {
+    "case": "D1",
+    "iteration": 1,
+    "page": true,
+    "passed": true,
+    "issues": [],
+    "run_ids": [
+      "d60be2d2a71541fc"
+    ]
+  },
+  "turns": [
+    {
+      "time": "2026-12-20T08:58:35.242+00:00",
+      "run_id": "d60be2d2a71541fc",
+      "task_id": "interactive",
+      "session_id": "728e93f801a9a0bf",
+      "turn_id": "3d54e2138e6a76f9",
+      "user_input": "请查资料说明持件运动信号的采集阶段和每段时长。",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": false,
+      "timeout_fixture": false,
+      "scope": {
+        "events": [],
+        "limit": 15,
+        "classify": true,
+        "followup": false,
+        "quick": false,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "7b218b62b5ecb765ec654590405f17f4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1489,
+            "completion_tokens": 38,
+            "total_tokens": 1527,
+            "prompt_cache_hit_tokens": 512,
+            "prompt_cache_miss_tokens": 977
+          },
+          "latency_ms": 834.869
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1681,
+            "completion_tokens": 128,
+            "total_tokens": 1809,
+            "prompt_cache_hit_tokens": 1408,
+            "prompt_cache_miss_tokens": 273
+          },
+          "latency_ms": 1264.798
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "lookup_card",
+          "params": {
+            "topic": "dataset"
+          },
+          "proposal_id": "65b377db1244"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:58:36.077+00:00",
+          "user_input": "请查资料说明持件运动信号的采集阶段和每段时长。",
+          "tool": "lookup_card",
+          "params": {
+            "topic": "dataset"
+          },
+          "output_summary": {
+            "topic": "dataset",
+            "card_id": "card-dataset",
+            "version": "uci-lp5-v1",
+            "source": "https://archive.ics.uci.edu/dataset/138/robot+execution+failures",
+            "text": "UCI Robot Execution Failures 的 LP5 记录持件运动。检测后立即开始采集，每条记录覆盖 315 ms，含 15 个等间隔采样点。每点包含力 Fx、Fy、Fz 和力矩 Tx、Ty、Tz，共 6 个通道。"
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_7270f2b7",
+          "proposal_id": "65b377db1244",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 1.922
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "knowledge",
+        "summary": "持件运动信号在检测后立即开始采集。每条记录覆盖 315 毫秒，含 15 个等间隔采样点。每个采样点包含力 Fx、Fy、Fz 和力矩 Tx、Ty、Tz 共 6 个通道。",
+        "limitation": "资料卡未给出采样间隔的具体数值，也未说明采集阶段是否分段。",
+        "next_step": "如需采样间隔或分段信息，建议向数据提供方核实。",
+        "card_evidence_ids": [
+          "ev_7270f2b7"
+        ],
+        "assessments": []
+      },
+      "status": "verified",
+      "processing_ms": 2106.014
+    }
+  ]
+}

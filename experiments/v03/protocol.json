@@ -1,0 +1,21 @@
+{
+  "id": "lp5-dev-v03-01",
+  "data_sha256": "60b84fdf1fbd9936fefb6821246adc73bfd72e84d7351df4bedd20fa0a73d04c",
+  "seed": 42,
+  "trees": 160,
+  "folds": 5,
+  "calibration_folds": 3,
+  "full": ["default", "balanced", "sigmoid"],
+  "short": ["raw", "stats"],
+  "budget": 56,
+  "random_draws": 5000,
+  "bootstrap_draws": 5000,
+  "permutations": 20,
+  "bins": 5,
+  "fine_thresholds": [0.1, 0.15, 0.3, 0.45, 0.6],
+  "minimum_coverage": 0.5,
+  "collision_minimum": 0.5,
+  "collision_lead": 0.15,
+  "tie_epsilon": 1e-9,
+  "roundoff": 1e-15
+}

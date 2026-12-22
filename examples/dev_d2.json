@@ -1,0 +1,146 @@
+{
+  "time": "2026-12-17T11:07:12.028+00:00",
+  "run_id": "816a0b9a22af6c6b",
+  "task_id": "interactive",
+  "session_id": "256fbdeedb11c0ee",
+  "turn_id": "ba3d5cecd3446917",
+  "user_input": "只看 E7K2 前五点是否齐全,不用判断类别。",
+  "source": "llm_local",
+  "mode": "development",
+  "fixture": false,
+  "timeout_fixture": false,
+  "scope": {
+    "events": [
+      "E7K2"
+    ],
+    "limit": 5,
+    "classify": false,
+    "followup": false,
+    "quick": false,
+    "block": null
+  },
+  "requested_model": "forcetrace-local",
+  "temperature": 0,
+  "prompt_sha256": "698b31b34aaacf70756394790cf139ebd3463895d0dcbf796fa5d17a22adbf39",
+  "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+  "provider_calls": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "forcetrace-local",
+      "usage": {
+        "completion_tokens": 30,
+        "prompt_tokens": 1120,
+        "total_tokens": 1150
+      },
+      "latency_ms": 2636.43
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "forcetrace-local",
+      "usage": {
+        "completion_tokens": 132,
+        "prompt_tokens": 1342,
+        "total_tokens": 1474
+      },
+      "latency_ms": 4547.324
+    }
+  ],
+  "proposals": [
+    {
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 5
+      },
+      "proposal_id": "cd933e8ab629"
+    }
+  ],
+  "calls": [
+    {
+      "time": "2026-12-17T11:07:14.665+00:00",
+      "user_input": "只看 E7K2 前五点是否齐全,不用判断类别。",
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 5
+      },
+      "output_summary": {
+        "event_id": "E7K2",
+        "points": 5,
+        "fetched_points": 5,
+        "window_ref": "link_527a43e4d3ac",
+        "quality": "complete",
+        "summary": {
+          "Fx": {
+            "min": 19,
+            "max": 52,
+            "delta": -29
+          },
+          "Fy": {
+            "min": -5,
+            "max": 13,
+            "delta": 11
+          },
+          "Fz": {
+            "min": -222,
+            "max": -75,
+            "delta": 147
+          },
+          "Tx": {
+            "min": -11,
+            "max": 52,
+            "delta": -58
+          },
+          "Ty": {
+            "min": -39,
+            "max": -11,
+            "delta": 26
+          },
+          "Tz": {
+            "min": -11,
+            "max": 16,
+            "delta": -10
+          }
+        }
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_ca6ea057",
+      "proposal_id": "cd933e8ab629",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_local",
+      "latency_ms": 3.33
+    }
+  ],
+  "drafts": [
+    {
+      "valid": true
+    }
+  ],
+  "answer": {
+    "kind": "assessment",
+    "assessments": [
+      {
+        "event_id": "E7K2",
+        "windows": [
+          {
+            "points": 5,
+            "read_evidence_id": "ev_ca6ea057",
+            "classification_evidence_id": null
+          }
+        ],
+        "decision": "observed_only",
+        "finding": "前五点数据完整，包含力与力矩的最小值、最大值及变化量"
+      }
+    ],
+    "card_evidence_ids": [],
+    "summary": "E7K2 前五点数据完整，已观测到力与力矩的完整范围信息",
+    "limitation": "未涉及分类判断，仅基于观测数据",
+    "next_step": "无需进一步分类，数据完整性已确认"
+  },
+  "status": "verified",
+  "processing_ms": 7191.633
+}

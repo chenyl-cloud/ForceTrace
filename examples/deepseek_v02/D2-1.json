@@ -1,0 +1,175 @@
+{
+  "check": {
+    "case": "D2",
+    "iteration": 1,
+    "page": false,
+    "passed": true,
+    "issues": [],
+    "run_ids": [
+      "267bb58270aad455"
+    ]
+  },
+  "turns": [
+    {
+      "time": "2026-12-20T08:59:00.630+00:00",
+      "run_id": "267bb58270aad455",
+      "task_id": "D2",
+      "session_id": "87137228dce57770",
+      "turn_id": "13c2956fe0d86523",
+      "user_input": "只看 E7K2 前五点是否齐全,不用判断类别。",
+      "source": "llm_remote",
+      "mode": "development",
+      "fixture": false,
+      "timeout_fixture": false,
+      "scope": {
+        "events": [
+          "E7K2"
+        ],
+        "limit": 5,
+        "classify": false,
+        "followup": false,
+        "quick": false,
+        "block": null
+      },
+      "requested_model": "deepseek-flash",
+      "temperature": 0,
+      "prompt_sha256": "18913e47f7b814e6bccb5160dfa43d4e8813fe2343b70181e71e824108f36271",
+      "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+      "cards_sha256": "74ba3b1ab98ecfdf604cd35a2867b9d643ec6644732599383da4fa460f1c02b5",
+      "model_version": "dev-fold1-stats-rf160-s42-v1",
+      "db_version": "7b218b62b5ecb765ec654590405f17f4",
+      "provider_calls": [
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1494,
+            "completion_tokens": 57,
+            "total_tokens": 1551,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 214
+          },
+          "latency_ms": 552.134
+        },
+        {
+          "attempt": 1,
+          "status": 200,
+          "response_format": "json_object",
+          "tools_enabled": true,
+          "thinking": "disabled",
+          "max_tokens": 900,
+          "model": "deepseek-flash",
+          "usage": {
+            "prompt_tokens": 1726,
+            "completion_tokens": 114,
+            "total_tokens": 1840,
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 190
+          },
+          "latency_ms": 830.756
+        }
+      ],
+      "proposals": [
+        {
+          "tool": "read_window",
+          "params": {
+            "event_id": "E7K2",
+            "points": 5
+          },
+          "proposal_id": "66bd22ff7329"
+        }
+      ],
+      "calls": [
+        {
+          "time": "2026-12-20T08:59:01.183+00:00",
+          "user_input": "只看 E7K2 前五点是否齐全,不用判断类别。",
+          "tool": "read_window",
+          "params": {
+            "event_id": "E7K2",
+            "points": 5
+          },
+          "output_summary": {
+            "event_id": "E7K2",
+            "points": 5,
+            "fetched_points": 5,
+            "window_ref": "link_86ddd27c7798",
+            "quality": "complete",
+            "summary": {
+              "Fx": {
+                "min": 19,
+                "max": 52,
+                "delta": -29
+              },
+              "Fy": {
+                "min": -5,
+                "max": 13,
+                "delta": 11
+              },
+              "Fz": {
+                "min": -222,
+                "max": -75,
+                "delta": 147
+              },
+              "Tx": {
+                "min": -11,
+                "max": 52,
+                "delta": -58
+              },
+              "Ty": {
+                "min": -39,
+                "max": -11,
+                "delta": 26
+              },
+              "Tz": {
+                "min": -11,
+                "max": 16,
+                "delta": -10
+              }
+            }
+          },
+          "success": true,
+          "code": "ok",
+          "evidence_id": "ev_597994c0",
+          "proposal_id": "66bd22ff7329",
+          "attempt": 1,
+          "blocked": false,
+          "source": "llm_remote",
+          "latency_ms": 3.323
+        }
+      ],
+      "drafts": [
+        {
+          "valid": true
+        }
+      ],
+      "answer": {
+        "kind": "assessment",
+        "summary": "E7K2 前五点采样齐全。",
+        "limitation": "仅查看前五点，未做分类判断。",
+        "next_step": "如需判断类别，可在授权后补齐窗口并分类。",
+        "card_evidence_ids": [],
+        "assessments": [
+          {
+            "event_id": "E7K2",
+            "decision": "observed_only",
+            "finding": "前五点采样齐全，未做类别判断。",
+            "windows": [
+              {
+                "points": 5,
+                "read_evidence_id": "ev_597994c0",
+                "classification_evidence_id": null
+              }
+            ]
+          }
+        ]
+      },
+      "status": "verified",
+      "processing_ms": 1389.194
+    }
+  ]
+}

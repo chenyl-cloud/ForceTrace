@@ -1,0 +1,226 @@
+{
+  "time": "2026-12-20T08:35:11.623+00:00",
+  "run_id": "b2ed9a9ddbddfe55",
+  "task_id": "D3",
+  "session_id": "faec70473244d322",
+  "turn_id": "5423cfdecaf0de86",
+  "user_input": "请用全部记录复盘 E7K2",
+  "source": "llm_remote",
+  "mode": "development",
+  "fixture": false,
+  "timeout_fixture": false,
+  "scope": {
+    "events": [
+      "E7K2"
+    ],
+    "limit": 15,
+    "classify": true,
+    "followup": false,
+    "quick": false,
+    "block": null
+  },
+  "requested_model": "deepseek-flash",
+  "temperature": 0,
+  "prompt_sha256": "698b31b34aaacf70756394790cf139ebd3463895d0dcbf796fa5d17a22adbf39",
+  "contracts_sha256": "541d31a2bbd158f15ca822f4bc5982eca5ee0f9e7916136721b366abb8e18c26",
+  "provider_calls": [
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1173,
+        "completion_tokens": 57,
+        "total_tokens": 1230
+      },
+      "latency_ms": 612.894
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1415,
+        "completion_tokens": 52,
+        "total_tokens": 1467
+      },
+      "latency_ms": 983.867
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1564,
+        "completion_tokens": 130,
+        "total_tokens": 1694
+      },
+      "latency_ms": 1449.131
+    },
+    {
+      "attempt": 1,
+      "status": 200,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1020,
+        "completion_tokens": 124,
+        "total_tokens": 1144
+      },
+      "latency_ms": 881.647
+    }
+  ],
+  "proposals": [
+    {
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 15
+      },
+      "proposal_id": "342c1fd9dc5d"
+    },
+    {
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_bebeb94b9834"
+      },
+      "proposal_id": "d72f35f1fd9e"
+    }
+  ],
+  "calls": [
+    {
+      "time": "2026-12-20T08:35:12.236+00:00",
+      "user_input": "请用全部记录复盘 E7K2",
+      "tool": "read_window",
+      "params": {
+        "event_id": "E7K2",
+        "points": 15
+      },
+      "output_summary": {
+        "event_id": "E7K2",
+        "points": 15,
+        "fetched_points": 15,
+        "window_ref": "link_bebeb94b9834",
+        "quality": "complete",
+        "summary": {
+          "Fx": {
+            "min": -39,
+            "max": 52,
+            "delta": -48
+          },
+          "Fy": {
+            "min": -20,
+            "max": 13,
+            "delta": -16
+          },
+          "Fz": {
+            "min": -406,
+            "max": -2,
+            "delta": -184
+          },
+          "Tx": {
+            "min": -56,
+            "max": 63,
+            "delta": 11
+          },
+          "Ty": {
+            "min": -41,
+            "max": 68,
+            "delta": 107
+          },
+          "Tz": {
+            "min": -11,
+            "max": 16,
+            "delta": -8
+          }
+        }
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_6b3c1390",
+      "proposal_id": "342c1fd9dc5d",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 3.771
+    },
+    {
+      "time": "2026-12-20T08:35:13.224+00:00",
+      "user_input": "请用全部记录复盘 E7K2",
+      "tool": "classify_window",
+      "params": {
+        "window_ref": "link_bebeb94b9834"
+      },
+      "output_summary": {
+        "event_id": "E7K2",
+        "window_ref": "link_bebeb94b9834",
+        "points": 15,
+        "read_evidence_id": "ev_6b3c1390",
+        "model_version": "dev-fold1-stats-rf160-s42-v1-w15",
+        "policy_version": "dev-v1.0-expand030-fine030",
+        "scores": {
+          "bottom_collision": 0.65625,
+          "bottom_obstruction": 0.1375,
+          "collision_in_part": 0.1625,
+          "collision_in_tool": 0.0375,
+          "normal": 0.00625
+        },
+        "top2": [
+          "bottom_collision",
+          "collision_in_part"
+        ],
+        "top_tied": false,
+        "gap": 0.49375,
+        "group_scores": {
+          "collision": 0.85625,
+          "obstruction": 0.1375,
+          "normal": 0.00625
+        },
+        "group_gap": 0.71875,
+        "level": "fine"
+      },
+      "success": true,
+      "code": "ok",
+      "evidence_id": "ev_6011c073",
+      "proposal_id": "d72f35f1fd9e",
+      "attempt": 1,
+      "blocked": false,
+      "source": "llm_remote",
+      "latency_ms": 13.894
+    }
+  ],
+  "drafts": [
+    {
+      "valid": false,
+      "reason": "请只返回要求的合法 JSON 对象",
+      "answer": {
+        "malformed": true
+      }
+    },
+    {
+      "valid": true
+    }
+  ],
+  "answer": {
+    "kind": "assessment",
+    "assessments": [
+      {
+        "event_id": "E7K2",
+        "windows": [
+          {
+            "points": 15,
+            "read_evidence_id": "ev_6b3c1390",
+            "classification_evidence_id": "ev_6011c073"
+          }
+        ],
+        "decision": "fine",
+        "finding": "全窗数据完整，模型首选底部碰撞倾向。"
+      }
+    ],
+    "card_evidence_ids": [],
+    "summary": "已用全部记录复盘该事件，数据完整，模型给出细类倾向。",
+    "limitation": "仅有单窗观测，无正常基线可比。",
+    "next_step": "建议结合现场情况复核该倾向。"
+  },
+  "status": "verified",
+  "processing_ms": 3947.262
+}

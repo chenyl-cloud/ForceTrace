@@ -1,0 +1,26 @@
+[project]
+name = "forcetrace"
+version = "0.4.0"
+description = "机器人装配告警复盘与证据核验智能体"
+requires-python = "==3.13.12"
+dependencies = [
+  "numpy==2.4.3",
+  "joblib==1.6.0",
+  "scikit-learn==1.9.1",
+  "scipy==1.18.1",
+  "jsonschema>=4.23,<5",
+  "httpx>=0.28,<0.29",
+  "streamlit>=1.49,<2",
+  "pyarrow==26.0.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "ruff>=0.12,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = [".uv-cache", "private", "artifacts", "runs"]

@@ -1,0 +1,47 @@
+/* Local styles for the review workbench. No remote fonts or assets. */
+:root {
+  --ft-blue: #0f62fe;
+  --ft-muted: #525252;
+  --ft-line: #dedede;
+  --ft-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+.stApp, .stApp p, .stApp h1, .stApp h3, .stApp [data-testid="stText"] {
+  font-family: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+.stMainBlockContainer {max-width: 1180px; padding: 4rem 4.5vw 4rem;}
+.stApp h1 {font-weight: 580; letter-spacing: -.03em; font-size: clamp(1.55rem,3vw,2.25rem); padding: .4rem 0 0;}
+[data-testid="stSidebar"] hr {margin: .7rem auto;}
+.stApp button, .stApp input {border-radius: 0;}
+.stApp button p {font-size: .92rem;}
+.stApp [data-testid="stTextInputRootElement"] {border-bottom: 1px solid #606060;}
+.stApp [data-testid="stMetricValue"] {font: 500 1.3rem var(--ft-mono); overflow-wrap: anywhere;}
+.stApp [data-testid="stMetricValue"] > div { white-space: normal; }
+.stApp [data-testid="stText"] {font-size: .98rem; line-height: 1.55;}
+.ft-brand, .ft-path, .ft-status {display: flex; align-items: center; gap: 12px; flex-wrap: wrap;}
+.ft-brand {font-size: 1.25rem; font-weight: 650; letter-spacing: -.04em; padding-bottom: 12px;}
+.ft-brand small {font: 13px var(--ft-mono); margin-left: auto; color: var(--ft-muted);}
+.ft-brand span {display:grid; place-items:center; width:34px; height:34px; background:var(--ft-blue);}
+.ft-brand span::before {content:""; background:white; width:28px; height:22px;
+  clip-path:polygon(0 45%,22% 45%,36% 0,54% 76%,68% 20%,81% 45%,100% 45%,100% 55%,76% 55%,70% 43%,54% 100%,35% 27%,27% 55%,0 55%);}
+.ft-ids {display: grid; grid-template-columns: repeat(3,1fr); gap: 4px;}
+.ft-ids span {background: #fff; padding: 8px; font: 14px var(--ft-mono); text-align: center;}
+.ft-path {justify-content: space-between; border-bottom: 1px solid var(--ft-line); padding-bottom: 12px; color: #525252; font: 13px var(--ft-mono);}
+.ft-path b {background: #edf5ff; color: #0043ce; padding: 4px 12px; font: 500 13px system-ui;}
+.ft-section {margin-top: 12px; font-size: 14px; color: var(--ft-muted);}
+.ft-flow {margin: 24px 0; display: grid; grid-template-columns: repeat(3,1fr); background: #f4f4f4; gap: 2px;}
+.ft-flow article {background: #f4f4f4; padding: 24px; border-top: 2px solid #8d8d8d;}
+.ft-flow article:first-of-type {border-top-color: var(--ft-blue);}
+.stApp .ft-flow h3 {padding: 18px 0 10px; margin: 0; font-size: 1.25rem; font-weight: 550;}
+.ft-flow small {font: 13px var(--ft-mono); color: #0043ce;}
+.ft-flow p {font-size: .94rem; line-height: 1.75; color: #525252; margin: 0;}
+.ft-status {margin-top: 4px; gap: 8px 16px; font: 13px var(--ft-mono); color: #525252;}
+.ft-status strong {background: #edf5ff; color: #0043ce; padding: 5px 10px; font-weight: 550;}
+.st-key-verified {padding: 16px 20px; border-left: 3px solid var(--ft-blue); background:#f4f4f4; gap: 8px;}
+.st-key-verified [data-testid="stElementContainer"]:first-child [data-testid="stText"] {font-size: 1.1rem; font-weight: 600;}
+@media (max-width: 760px) {
+  .stMainBlockContainer {padding: 4rem 16px 3rem;}
+  .ft-flow {grid-template-columns: 1fr; margin: 4px 0;}
+  .ft-flow article {padding: 16px 18px;}
+  .ft-path {gap: 4px; font-size: 12px;}
+  .ft-status {font-size: 12px;}
+}

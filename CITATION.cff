@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software by its release tag and cite the UCI dataset separately."
+title: "ForceTrace: Evidence-checked replay of robot manipulation alerts"
+type: software
+authors:
+  - name: chenyl-cloud
+    website: https://github.com/chenyl-cloud
+version: "1.0.0"
+date-released: 2026-12-22
+repository-code: https://github.com/chenyl-cloud/ForceTrace
+url: https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.0.0
+keywords:
+  - time series
+  - selective classification
+  - tool use
+  - robot manipulation

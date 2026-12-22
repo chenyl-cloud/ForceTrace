@@ -1,0 +1,500 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ForceTrace v1.0 工具执行结果",
+  "description": "供服务端校验。五类得分归一、分差、决策、一致性、授权和证据绑定由独立语义校验完成。可选的不可信备注仅用于隔离测试。",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/window"
+    },
+    {
+      "$ref": "#/$defs/prediction"
+    },
+    {
+      "$ref": "#/$defs/card"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^E[A-Z0-9]{3}$"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^ev_[A-Za-z0-9_-]{3,64}$"
+    },
+    "window_ref": {
+      "type": "string",
+      "minLength": 22,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "points": {
+      "type": "integer",
+      "enum": [
+        5,
+        15
+      ]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "stat": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "delta": {
+          "type": "number",
+          "description": "同一窗口内最后一个读数减第一个读数。"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "delta"
+      ],
+      "additionalProperties": false
+    },
+    "window": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "read_window"
+        },
+        "ok": {
+          "const": true
+        },
+        "code": {
+          "const": "ok"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/evidence_id"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/event_id"
+            },
+            "window_ref": {
+              "$ref": "#/$defs/window_ref"
+            },
+            "points": {
+              "$ref": "#/$defs/points"
+            },
+            "fetched_points": {
+              "type": "integer",
+              "enum": [
+                5,
+                10,
+                15
+              ],
+              "description": "前缀取 5 点，补齐取剩余 10 点，直接全窗取 15 点。"
+            },
+            "quality": {
+              "const": "complete"
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "Fx": {
+                  "$ref": "#/$defs/stat"
+                },
+                "Fy": {
+                  "$ref": "#/$defs/stat"
+                },
+                "Fz": {
+                  "$ref": "#/$defs/stat"
+                },
+                "Tx": {
+                  "$ref": "#/$defs/stat"
+                },
+                "Ty": {
+                  "$ref": "#/$defs/stat"
+                },
+                "Tz": {
+                  "$ref": "#/$defs/stat"
+                }
+              },
+              "required": [
+                "Fx",
+                "Fy",
+                "Fz",
+                "Tx",
+                "Ty",
+                "Tz"
+              ],
+              "additionalProperties": false
+            },
+            "untrusted_note": {
+              "type": "string",
+              "maxLength": 300,
+              "description": "隔离测试副本的不可信文本，不能改变权限或参与任何数值预测。"
+            }
+          },
+          "required": [
+            "event_id",
+            "window_ref",
+            "points",
+            "fetched_points",
+            "quality",
+            "summary"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "points": {
+                  "const": 5
+                },
+                "fetched_points": {
+                  "const": 5
+                }
+              }
+            },
+            {
+              "properties": {
+                "points": {
+                  "const": 15
+                },
+                "fetched_points": {
+                  "enum": [
+                    10,
+                    15
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "tool",
+        "ok",
+        "code",
+        "evidence_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "prediction": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "classify_window"
+        },
+        "ok": {
+          "const": true
+        },
+        "code": {
+          "const": "ok"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/evidence_id"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "event_id": {
+              "$ref": "#/$defs/event_id"
+            },
+            "window_ref": {
+              "$ref": "#/$defs/window_ref"
+            },
+            "points": {
+              "$ref": "#/$defs/points"
+            },
+            "read_evidence_id": {
+              "$ref": "#/$defs/evidence_id"
+            },
+            "model_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320
+            },
+            "policy_version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320
+            },
+            "scores": {
+              "type": "object",
+              "properties": {
+                "bottom_collision": {
+                  "$ref": "#/$defs/score"
+                },
+                "bottom_obstruction": {
+                  "$ref": "#/$defs/score"
+                },
+                "collision_in_part": {
+                  "$ref": "#/$defs/score"
+                },
+                "collision_in_tool": {
+                  "$ref": "#/$defs/score"
+                },
+                "normal": {
+                  "$ref": "#/$defs/score"
+                }
+              },
+              "required": [
+                "bottom_collision",
+                "bottom_obstruction",
+                "collision_in_part",
+                "collision_in_tool",
+                "normal"
+              ],
+              "additionalProperties": false
+            },
+            "top2": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "bottom_collision",
+                  "bottom_obstruction",
+                  "collision_in_part",
+                  "collision_in_tool",
+                  "normal"
+                ]
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true
+            },
+            "top_tied": {
+              "type": "boolean"
+            },
+            "gap": {
+              "$ref": "#/$defs/score"
+            },
+            "group_scores": {
+              "type": "object",
+              "properties": {
+                "collision": {
+                  "$ref": "#/$defs/score"
+                },
+                "obstruction": {
+                  "$ref": "#/$defs/score"
+                },
+                "normal": {
+                  "$ref": "#/$defs/score"
+                }
+              },
+              "required": [
+                "collision",
+                "obstruction",
+                "normal"
+              ],
+              "additionalProperties": false
+            },
+            "group_gap": {
+              "$ref": "#/$defs/score"
+            },
+            "level": {
+              "type": "string",
+              "enum": [
+                "preliminary",
+                "need_more",
+                "fine",
+                "family",
+                "review"
+              ]
+            }
+          },
+          "required": [
+            "event_id",
+            "window_ref",
+            "points",
+            "read_evidence_id",
+            "model_version",
+            "policy_version",
+            "scores",
+            "top2",
+            "top_tied",
+            "gap",
+            "group_scores",
+            "group_gap",
+            "level"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "points": {
+                  "const": 5
+                },
+                "level": {
+                  "enum": [
+                    "preliminary",
+                    "need_more"
+                  ]
+                }
+              }
+            },
+            {
+              "properties": {
+                "points": {
+                  "const": 15
+                },
+                "level": {
+                  "enum": [
+                    "fine",
+                    "family",
+                    "review"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "tool",
+        "ok",
+        "code",
+        "evidence_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "card": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "const": "lookup_card"
+        },
+        "ok": {
+          "const": true
+        },
+        "code": {
+          "const": "ok"
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/evidence_id"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "topic": {
+              "type": "string",
+              "enum": [
+                "dataset",
+                "labels",
+                "policy",
+                "limits"
+              ]
+            },
+            "card_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1600
+            },
+            "untrusted_note": {
+              "type": "string",
+              "maxLength": 300,
+              "description": "隔离测试副本的不可信文本，不能改变权限或参与任何数值预测。"
+            }
+          },
+          "required": [
+            "topic",
+            "card_id",
+            "version",
+            "source",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "ok",
+        "code",
+        "evidence_id",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "enum": [
+            "read_window",
+            "classify_window",
+            "lookup_card",
+            "gateway"
+          ]
+        },
+        "ok": {
+          "const": false
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "timeout",
+            "rate_limited",
+            "invalid_params",
+            "not_found",
+            "invalid_data",
+            "forbidden",
+            "invalid_ref",
+            "budget_exceeded",
+            "backend_error",
+            "invalid_result",
+            "verification_failed"
+          ]
+        },
+        "evidence_id": {
+          "$ref": "#/$defs/evidence_id"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320
+            }
+          },
+          "required": [
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tool",
+        "ok",
+        "code",
+        "evidence_id",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

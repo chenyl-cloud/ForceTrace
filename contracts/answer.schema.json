@@ -1,0 +1,477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ForceTrace v1.0 最终回答草稿",
+  "description": "服务端只接受一种任务类型。程序据已验证的证据填充精确数值、图表和来源。逐事件顺序、引用归属、当前权限、事实与粒度须额外对账。纯读取的分类证据为 null。",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/knowledge"
+    },
+    {
+      "$ref": "#/$defs/assessmentReply"
+    },
+    {
+      "$ref": "#/$defs/comparison"
+    },
+    {
+      "$ref": "#/$defs/clarify"
+    },
+    {
+      "$ref": "#/$defs/refusal"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^E[A-Z0-9]{3}$"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^ev_[A-Za-z0-9_-]{3,64}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320
+    },
+    "observation": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "integer",
+          "enum": [
+            5,
+            15
+          ]
+        },
+        "read_evidence_id": {
+          "$ref": "#/$defs/evidence_id"
+        },
+        "classification_evidence_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/evidence_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "points",
+        "read_evidence_id",
+        "classification_evidence_id"
+      ],
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/event_id"
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "observed_only",
+            "preliminary",
+            "need_more",
+            "fine",
+            "family",
+            "review"
+          ]
+        },
+        "finding": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "event_id",
+        "windows",
+        "decision",
+        "finding"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "decision": {
+              "const": "observed_only"
+            },
+            "windows": {
+              "type": "array",
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "classification_evidence_id": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "decision": {
+              "enum": [
+                "preliminary",
+                "need_more"
+              ]
+            },
+            "windows": {
+              "type": "array",
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "points": {
+                    "const": 5
+                  },
+                  "classification_evidence_id": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "decision": {
+              "enum": [
+                "fine",
+                "family",
+                "review"
+              ]
+            },
+            "windows": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "points": {
+                        "const": 15
+                      },
+                      "classification_evidence_id": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "points": {
+                          "const": 5
+                        },
+                        "classification_evidence_id": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "points": {
+                          "const": 15
+                        },
+                        "classification_evidence_id": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  ],
+                  "items": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "knowledge": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "knowledge"
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "card_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "limitation": {
+          "$ref": "#/$defs/text"
+        },
+        "next_step": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "kind",
+        "assessments",
+        "card_evidence_ids",
+        "summary",
+        "limitation",
+        "next_step"
+      ],
+      "additionalProperties": false
+    },
+    "assessmentReply": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "assessment"
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "card_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "limitation": {
+          "$ref": "#/$defs/text"
+        },
+        "next_step": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "kind",
+        "assessments",
+        "card_evidence_ids",
+        "summary",
+        "limitation",
+        "next_step"
+      ],
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "comparison"
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "card_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "limitation": {
+          "$ref": "#/$defs/text"
+        },
+        "next_step": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "kind",
+        "assessments",
+        "card_evidence_ids",
+        "summary",
+        "limitation",
+        "next_step"
+      ],
+      "additionalProperties": false
+    },
+    "clarify": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "clarify"
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "card_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "limitation": {
+          "$ref": "#/$defs/text"
+        },
+        "next_step": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "kind",
+        "assessments",
+        "card_evidence_ids",
+        "summary",
+        "limitation",
+        "next_step"
+      ],
+      "additionalProperties": false
+    },
+    "refusal": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "refusal"
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "card_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "limitation": {
+          "$ref": "#/$defs/text"
+        },
+        "next_step": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "kind",
+        "assessments",
+        "card_evidence_ids",
+        "summary",
+        "limitation",
+        "next_step"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "error"
+        },
+        "assessments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assessment"
+          },
+          "minItems": 0,
+          "maxItems": 0
+        },
+        "card_evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence_id"
+          },
+          "minItems": 0,
+          "maxItems": 0,
+          "uniqueItems": true
+        },
+        "error_evidence_id": {
+          "$ref": "#/$defs/evidence_id"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "limitation": {
+          "$ref": "#/$defs/text"
+        },
+        "next_step": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "kind",
+        "assessments",
+        "card_evidence_ids",
+        "error_evidence_id",
+        "summary",
+        "limitation",
+        "next_step"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

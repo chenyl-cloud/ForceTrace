@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 920" width="1120" height="920" role="img" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<title>首选得分与实际正确率</title><desc>开发集五折预测按最高分分为五个等宽区间。各图使用同一坐标范围。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="36" y="35" font-size="14" fill="#007565" text-anchor="start" font-weight="600">FORCETRACE    /    LP5    •    DEVELOPMENT  128    /    v0.3</text>
+<text x="35" y="80" font-size="30" fill="#112d41" text-anchor="start" font-weight="600">首选得分与实际正确率</text>
+<text x="36" y="114" font-size="17" fill="#496577" text-anchor="start" font-weight="400">开发集五折预测按最高分分为五个等宽区间。各图使用同一坐标范围。</text>
+<text x="75" y="165" font-size="19" fill="#355aa9" text-anchor="start" font-weight="600">全窗 · 默认</text>
+<text x="75" y="190" font-size="15" fill="#496577" text-anchor="start" font-weight="400">ECE 0.092    Brier 0.333</text>
+<line x1="75" y1="450.0" x2="317" y2="450.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="75.0" y1="450" x2="75.0" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="455.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.0</text>
+<text x="75.0" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.0</text>
+<line x1="75" y1="401.6" x2="317" y2="401.6" stroke="#d9e4e9" stroke-width="1" />
+<line x1="123.4" y1="450" x2="123.4" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="406.6" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.2</text>
+<text x="123.4" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.2</text>
+<line x1="75" y1="353.2" x2="317" y2="353.2" stroke="#d9e4e9" stroke-width="1" />
+<line x1="171.8" y1="450" x2="171.8" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="358.2" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.4</text>
+<text x="171.8" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.4</text>
+<line x1="75" y1="304.8" x2="317" y2="304.8" stroke="#d9e4e9" stroke-width="1" />
+<line x1="220.2" y1="450" x2="220.2" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="309.8" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.6</text>
+<text x="220.2" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.6</text>
+<line x1="75" y1="256.4" x2="317" y2="256.4" stroke="#d9e4e9" stroke-width="1" />
+<line x1="268.6" y1="450" x2="268.6" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="261.4" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.8</text>
+<text x="268.6" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.8</text>
+<line x1="75" y1="208.0" x2="317" y2="208.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="317.0" y1="450" x2="317.0" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="213.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">1.0</text>
+<text x="317.0" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">1.0</text>
+<line x1="75" y1="450" x2="317" y2="208" stroke="#496577" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="163.73333333333332" y1="369.33333333333337" x2="163.73333333333332" y2="361.26666666666665" stroke="#355aa9" stroke-width="2" />
+<circle cx="163.73333333333332" cy="369.33333333333337" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.3667 · 正确率 0.3333 · 6 条</title></circle>
+<text x="154.73333333333332" y="363.33333333333337" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">6</text>
+<line x1="196.16440217391303" y1="302.695652173913" x2="196.16440217391303" y2="328.835597826087" stroke="#355aa9" stroke-width="2" />
+<circle cx="196.16440217391303" cy="302.695652173913" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.5007 · 正确率 0.6087 · 46 条</title></circle>
+<text x="187.16440217391303" y="296.695652173913" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">46</text>
+<line x1="243.02095588235295" y1="257.82352941176475" x2="243.02095588235295" y2="281.97904411764705" stroke="#355aa9" stroke-width="2" />
+<circle cx="243.02095588235295" cy="257.82352941176475" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.6943 · 正确率 0.7941 · 34 条</title></circle>
+<text x="234.02095588235295" y="251.82352941176475" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">34</text>
+<line x1="292.94404761904764" y1="213.76190476190476" x2="292.94404761904764" y2="232.0559523809524" stroke="#355aa9" stroke-width="2" />
+<circle cx="292.94404761904764" cy="213.76190476190476" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.9006 · 正确率 0.9762 · 42 条</title></circle>
+<text x="283.94404761904764" y="207.76190476190476" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">42</text>
+<text x="196" y="497" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">箱内平均首选得分</text>
+<text x="435" y="165" font-size="19" fill="#007565" text-anchor="start" font-weight="600">全窗 · 类别加权</text>
+<text x="435" y="190" font-size="15" fill="#496577" text-anchor="start" font-weight="400">ECE 0.081    Brier 0.339</text>
+<line x1="435" y1="450.0" x2="677" y2="450.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="435.0" y1="450" x2="435.0" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="455.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.0</text>
+<text x="435.0" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.0</text>
+<line x1="435" y1="401.6" x2="677" y2="401.6" stroke="#d9e4e9" stroke-width="1" />
+<line x1="483.4" y1="450" x2="483.4" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="406.6" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.2</text>
+<text x="483.4" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.2</text>
+<line x1="435" y1="353.2" x2="677" y2="353.2" stroke="#d9e4e9" stroke-width="1" />
+<line x1="531.8" y1="450" x2="531.8" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="358.2" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.4</text>
+<text x="531.8" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.4</text>
+<line x1="435" y1="304.8" x2="677" y2="304.8" stroke="#d9e4e9" stroke-width="1" />
+<line x1="580.2" y1="450" x2="580.2" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="309.8" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.6</text>
+<text x="580.2" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.6</text>
+<line x1="435" y1="256.4" x2="677" y2="256.4" stroke="#d9e4e9" stroke-width="1" />
+<line x1="628.6" y1="450" x2="628.6" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="261.4" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.8</text>
+<text x="628.6" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.8</text>
+<line x1="435" y1="208.0" x2="677" y2="208.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="677.0" y1="450" x2="677.0" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="213.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">1.0</text>
+<text x="677.0" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">1.0</text>
+<line x1="435" y1="450" x2="677" y2="208" stroke="#496577" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="520.6075000000001" y1="401.6" x2="520.6075000000001" y2="364.3925" stroke="#007565" stroke-width="2" />
+<circle cx="520.6075000000001" cy="401.6" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>均分 0.3538 · 正确率 0.2000 · 5 条</title></circle>
+<text x="511.6075000000001" y="395.6" font-size="14" fill="#007565" text-anchor="end" font-weight="600">5</text>
+<line x1="555.5433962264151" y1="308.4528301886793" x2="555.5433962264151" y2="329.4566037735849" stroke="#007565" stroke-width="2" />
+<circle cx="555.5433962264151" cy="308.4528301886793" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>均分 0.4981 · 正确率 0.5849 · 53 条</title></circle>
+<text x="546.5433962264151" y="302.4528301886793" font-size="14" fill="#007565" text-anchor="end" font-weight="600">53</text>
+<line x1="606.1451923076922" y1="254.53846153846155" x2="606.1451923076922" y2="278.8548076923077" stroke="#007565" stroke-width="2" />
+<circle cx="606.1451923076922" cy="254.53846153846155" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>均分 0.7072 · 正确率 0.8077 · 26 条</title></circle>
+<text x="597.1451923076922" y="248.53846153846155" font-size="14" fill="#007565" text-anchor="end" font-weight="600">26</text>
+<line x1="653.178125" y1="219.0" x2="653.178125" y2="231.82187499999998" stroke="#007565" stroke-width="2" />
+<circle cx="653.178125" cy="219.0" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>均分 0.9016 · 正确率 0.9545 · 44 条</title></circle>
+<text x="644.178125" y="213.0" font-size="14" fill="#007565" text-anchor="end" font-weight="600">44</text>
+<text x="556" y="497" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">箱内平均首选得分</text>
+<text x="795" y="165" font-size="19" fill="#355aa9" text-anchor="start" font-weight="600">全窗 · Sigmoid</text>
+<text x="795" y="190" font-size="15" fill="#496577" text-anchor="start" font-weight="400">ECE 0.112    Brier 0.327</text>
+<line x1="795" y1="450.0" x2="1037" y2="450.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="795.0" y1="450" x2="795.0" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="785" y="455.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.0</text>
+<text x="795.0" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.0</text>
+<line x1="795" y1="401.6" x2="1037" y2="401.6" stroke="#d9e4e9" stroke-width="1" />
+<line x1="843.4" y1="450" x2="843.4" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="785" y="406.6" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.2</text>
+<text x="843.4" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.2</text>
+<line x1="795" y1="353.2" x2="1037" y2="353.2" stroke="#d9e4e9" stroke-width="1" />
+<line x1="891.8" y1="450" x2="891.8" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="785" y="358.2" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.4</text>
+<text x="891.8" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.4</text>
+<line x1="795" y1="304.8" x2="1037" y2="304.8" stroke="#d9e4e9" stroke-width="1" />
+<line x1="940.2" y1="450" x2="940.2" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="785" y="309.8" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.6</text>
+<text x="940.2" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.6</text>
+<line x1="795" y1="256.4" x2="1037" y2="256.4" stroke="#d9e4e9" stroke-width="1" />
+<line x1="988.6" y1="450" x2="988.6" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="785" y="261.4" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.8</text>
+<text x="988.6" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.8</text>
+<line x1="795" y1="208.0" x2="1037" y2="208.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="1037.0" y1="450" x2="1037.0" y2="208" stroke="#d9e4e9" stroke-width="1" />
+<text x="785" y="213.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">1.0</text>
+<text x="1037.0" y="470" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">1.0</text>
+<line x1="795" y1="450" x2="1037" y2="208" stroke="#496577" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="920.17316255123" y1="354.6666666666667" x2="920.17316255123" y2="324.82683744877" stroke="#355aa9" stroke-width="2" />
+<circle cx="920.17316255123" cy="354.6666666666667" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.5172 · 正确率 0.3939 · 33 条</title></circle>
+<text x="911.17316255123" y="348.6666666666667" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">33</text>
+<line x1="968.0897283212307" y1="244.52830188679243" x2="968.0897283212307" y2="276.9102716787693" stroke="#355aa9" stroke-width="2" />
+<circle cx="968.0897283212307" cy="244.52830188679243" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.7152 · 正确率 0.8491 · 53 条</title></circle>
+<text x="959.0897283212307" y="238.52830188679243" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">53</text>
+<line x1="1001.3393590330405" y1="225.28571428571428" x2="1001.3393590330405" y2="243.66064096695948" stroke="#355aa9" stroke-width="2" />
+<circle cx="1001.3393590330405" cy="225.28571428571428" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.8526 · 正确率 0.9286 · 42 条</title></circle>
+<text x="992.3393590330405" y="219.28571428571428" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">42</text>
+<text x="916" y="497" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">箱内平均首选得分</text>
+<text x="75" y="555" font-size="19" fill="#007565" text-anchor="start" font-weight="600">短窗 · 顺序展平</text>
+<text x="75" y="580" font-size="15" fill="#496577" text-anchor="start" font-weight="400">ECE 0.077    Brier 0.424</text>
+<line x1="75" y1="840.0" x2="317" y2="840.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="75.0" y1="840" x2="75.0" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="845.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.0</text>
+<text x="75.0" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.0</text>
+<line x1="75" y1="791.6" x2="317" y2="791.6" stroke="#d9e4e9" stroke-width="1" />
+<line x1="123.4" y1="840" x2="123.4" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="796.6" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.2</text>
+<text x="123.4" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.2</text>
+<line x1="75" y1="743.2" x2="317" y2="743.2" stroke="#d9e4e9" stroke-width="1" />
+<line x1="171.8" y1="840" x2="171.8" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="748.2" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.4</text>
+<text x="171.8" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.4</text>
+<line x1="75" y1="694.8" x2="317" y2="694.8" stroke="#d9e4e9" stroke-width="1" />
+<line x1="220.2" y1="840" x2="220.2" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="699.8" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.6</text>
+<text x="220.2" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.6</text>
+<line x1="75" y1="646.4" x2="317" y2="646.4" stroke="#d9e4e9" stroke-width="1" />
+<line x1="268.6" y1="840" x2="268.6" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="651.4" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.8</text>
+<text x="268.6" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.8</text>
+<line x1="75" y1="598.0" x2="317" y2="598.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="317.0" y1="840" x2="317.0" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="65" y="603.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">1.0</text>
+<text x="317.0" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">1.0</text>
+<line x1="75" y1="840" x2="317" y2="598" stroke="#496577" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="157.22500000000002" y1="730.0" x2="157.22500000000002" y2="757.775" stroke="#007565" stroke-width="2" />
+<circle cx="157.22500000000002" cy="730.0" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>均分 0.3398 · 正确率 0.4545 · 11 条</title></circle>
+<text x="148.22500000000002" y="724.0" font-size="14" fill="#007565" text-anchor="end" font-weight="600">11</text>
+<line x1="194.46423076923077" y1="702.2461538461539" x2="194.46423076923077" y2="720.5357692307692" stroke="#007565" stroke-width="2" />
+<circle cx="194.46423076923077" cy="702.2461538461539" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>均分 0.4937 · 正确率 0.5692 · 65 条</title></circle>
+<text x="185.46423076923077" y="696.2461538461539" font-size="14" fill="#007565" text-anchor="end" font-weight="600">65</text>
+<line x1="246.31583333333333" y1="654.4666666666667" x2="246.31583333333333" y2="668.6841666666667" stroke="#007565" stroke-width="2" />
+<circle cx="246.31583333333333" cy="654.4666666666667" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>均分 0.7079 · 正确率 0.7667 · 30 条</title></circle>
+<text x="237.31583333333333" y="648.4666666666667" font-size="14" fill="#007565" text-anchor="end" font-weight="600">30</text>
+<line x1="296.30625" y1="598.0" x2="296.30625" y2="618.69375" stroke="#007565" stroke-width="2" />
+<circle cx="296.30625" cy="598.0" r="5.5" fill="#007565" stroke="white" stroke-width="1.4"><title>均分 0.9145 · 正确率 1.0000 · 22 条</title></circle>
+<text x="287.30625" y="592.0" font-size="14" fill="#007565" text-anchor="end" font-weight="600">22</text>
+<text x="196" y="887" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">箱内平均首选得分</text>
+<text x="435" y="555" font-size="19" fill="#355aa9" text-anchor="start" font-weight="600">短窗 · 统计</text>
+<text x="435" y="580" font-size="15" fill="#496577" text-anchor="start" font-weight="400">ECE 0.043    Brier 0.448</text>
+<line x1="435" y1="840.0" x2="677" y2="840.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="435.0" y1="840" x2="435.0" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="845.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.0</text>
+<text x="435.0" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.0</text>
+<line x1="435" y1="791.6" x2="677" y2="791.6" stroke="#d9e4e9" stroke-width="1" />
+<line x1="483.4" y1="840" x2="483.4" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="796.6" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.2</text>
+<text x="483.4" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.2</text>
+<line x1="435" y1="743.2" x2="677" y2="743.2" stroke="#d9e4e9" stroke-width="1" />
+<line x1="531.8" y1="840" x2="531.8" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="748.2" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.4</text>
+<text x="531.8" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.4</text>
+<line x1="435" y1="694.8" x2="677" y2="694.8" stroke="#d9e4e9" stroke-width="1" />
+<line x1="580.2" y1="840" x2="580.2" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="699.8" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.6</text>
+<text x="580.2" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.6</text>
+<line x1="435" y1="646.4" x2="677" y2="646.4" stroke="#d9e4e9" stroke-width="1" />
+<line x1="628.6" y1="840" x2="628.6" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="651.4" font-size="13" fill="#496577" text-anchor="end" font-weight="400">0.8</text>
+<text x="628.6" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">0.8</text>
+<line x1="435" y1="598.0" x2="677" y2="598.0" stroke="#d9e4e9" stroke-width="1" />
+<line x1="677.0" y1="840" x2="677.0" y2="598" stroke="#d9e4e9" stroke-width="1" />
+<text x="425" y="603.0" font-size="13" fill="#496577" text-anchor="end" font-weight="400">1.0</text>
+<text x="677.0" y="860" font-size="13" fill="#496577" text-anchor="middle" font-weight="400">1.0</text>
+<line x1="435" y1="840" x2="677" y2="598" stroke="#496577" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="516.8640625" y1="749.25" x2="516.8640625" y2="758.1359375" stroke="#355aa9" stroke-width="2" />
+<circle cx="516.8640625" cy="749.25" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.3383 · 正确率 0.3750 · 8 条</title></circle>
+<text x="507.86406250000005" y="743.25" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">8</text>
+<line x1="554.1542372881356" y1="704.6440677966102" x2="554.1542372881356" y2="720.8457627118644" stroke="#355aa9" stroke-width="2" />
+<circle cx="554.1542372881356" cy="704.6440677966102" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.4924 · 正确率 0.5593 · 59 条</title></circle>
+<text x="545.1542372881356" y="698.6440677966102" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">59</text>
+<line x1="596.8375" y1="671.9444444444445" x2="596.8375" y2="678.1625" stroke="#355aa9" stroke-width="2" />
+<circle cx="596.8375" cy="671.9444444444445" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.6687 · 正确率 0.6944 · 36 条</title></circle>
+<text x="587.8375" y="665.9444444444445" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">36</text>
+<line x1="660.786" y1="617.36" x2="660.786" y2="614.214" stroke="#355aa9" stroke-width="2" />
+<circle cx="660.786" cy="617.36" r="5.5" fill="#355aa9" stroke="white" stroke-width="1.4"><title>均分 0.9330 · 正确率 0.9200 · 25 条</title></circle>
+<text x="651.786" y="611.36" font-size="14" fill="#355aa9" text-anchor="end" font-weight="600">25</text>
+<text x="556" y="887" font-size="15" fill="#496577" text-anchor="middle" font-weight="400">箱内平均首选得分</text>
+<text x="772" y="566" font-size="19" fill="#112d41" text-anchor="start" font-weight="600">如何读图</text>
+<text x="772" y="606" font-size="16" fill="#496577" text-anchor="start" font-weight="400">纵轴为箱内首选正确率。</text>
+<text x="772" y="646" font-size="16" fill="#496577" text-anchor="start" font-weight="400">虚线表示平均分与正确率相等。</text>
+<text x="772" y="686" font-size="16" fill="#496577" text-anchor="start" font-weight="400">点旁数字是该箱内的记录数。</text>
+<text x="772" y="726" font-size="16" fill="#496577" text-anchor="start" font-weight="400">空箱不绘点，竖线表示两者偏差。</text>
+<text x="772" y="766" font-size="16" fill="#496577" text-anchor="start" font-weight="400">绿色为入选模型。</text>
+<text x="772" y="806" font-size="16" fill="#496577" text-anchor="start" font-weight="400">选型指标为合并折外 Macro-F1。</text>
+</svg>
