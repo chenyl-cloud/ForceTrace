@@ -1,0 +1,34 @@
+name: "复现问题 / Bug report"
+description: "用公开开发样例或合成数据描述问题。Use synthetic or public development data."
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容会公开。请勿粘贴密钥、接口配置、账户信息、原始日志或私人数据。
+        For vulnerabilities, please [report privately](https://github.com/chenyl-cloud/ForceTrace/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: "版本及环境 / Release, OS and Python"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "最小复现步骤 / Steps to reproduce"
+      description: "请使用公开样例。Use a public example."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "预期与实际表现 / Expected and actual behavior"
+    validations:
+      required: true
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: "公开内容检查 / Public content review"
+      options:
+        - label: "我已移除配置、凭据及个人信息。I have removed settings, secrets and personal data."
+          required: true

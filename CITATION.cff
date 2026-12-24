@@ -5,10 +5,11 @@ type: software
 authors:
   - name: chenyl-cloud
     website: https://github.com/chenyl-cloud
-version: "1.1.1"
-date-released: 2026-12-22
+version: "1.1.2"
+license: Apache-2.0
+date-released: 2026-12-24
 repository-code: https://github.com/chenyl-cloud/ForceTrace
-url: https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.1
+url: https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.2
 keywords:
   - time series
   - selective classification

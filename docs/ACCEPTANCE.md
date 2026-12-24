@@ -150,11 +150,11 @@ uv run --locked --env-file .env python -m forcetrace.smoke --case all --repeat 2
 llama-server -m private/models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf --host 127.0.0.1 --port 18081 --alias forcetrace-local --jinja --no-webui -c 8192 -np 1 --log-disable
 ```
 
-第二个终端在项目根目录中使用 [本地专用配置](../local.env.example)。检查没有其他同名环境变量覆盖它。按 Ctrl+C 结束第一个终端的进程。
+第二个终端在项目根目录中使用已有的 `.env.local`，或从[本机空白模板](../local.env.example)新建这个文件。仅在本机副本中设置 `LLM_BASE_URL` 为上一步的回环地址，路径为 `/v1`，`LLM_MODEL` 与启动服务时的别名一致。不要写入云端凭据。检查没有其他同名环境变量覆盖它。按 Ctrl+C 结束第一个终端的进程。
 
 ```text
-uv run --locked --env-file local.env.example python -m forcetrace.smoke --case D3 --page --repeat 2
-uv run --locked --env-file local.env.example python -m forcetrace.smoke --case D2 --page --repeat 2
+uv run --locked --env-file .env.local python -m forcetrace.smoke --case D3 --page --repeat 2
+uv run --locked --env-file .env.local python -m forcetrace.smoke --case D2 --page --repeat 2
 ```
 
 ## Windows 验证状态

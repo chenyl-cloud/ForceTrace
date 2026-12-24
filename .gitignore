@@ -1,8 +1,19 @@
 # Local secrets and machine-specific credentials
 .env
 .env.*
-!.env.example
 .envrc
+*.env
+*.env.*
+!/.env.example
+!/local.env.example
+*.bundle
+*.keychain
+.netrc
+**/.ssh/
+**/.aws/
+**/.config/gh/
+credentials.json
+secrets.json
 **/.streamlit/secrets.toml
 *.pem
 *.key

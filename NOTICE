@@ -1,0 +1,17 @@
+ForceTrace
+Copyright 2026 ForceTrace contributors
+
+The original ForceTrace software and documentation in this release are
+licensed under the Apache License, Version 2.0. See LICENSE.
+
+Dataset attribution
+The development subset in data/development.jsonl is adapted from LP5 of
+Robot Execution Failures, L. Lopes and L. Camarinha-Matos (1998),
+UCI Machine Learning Repository, https://doi.org/10.24432/C5M89N.
+The source data and the distributed subset are available under CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/. The subset has been cleaned,
+split into development folds, and reformatted. See data/README.md for
+changes and provenance. This attribution also applies to reproduced
+measurements in the examples, figures and experimental records.
+
+Dependencies and other third-party material remain under their own terms.

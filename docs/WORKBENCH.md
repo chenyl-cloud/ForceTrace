@@ -12,7 +12,7 @@
 uv run --locked streamlit run workbench.py
 ```
 
-**可切换至 DeepSeek**　如果凭据只保存在本机 `.env`，需在启动时显式加载。没有该文件时才能从[配置示例](../.env.example)新建，请勿覆盖已有配置。
+**可切换至 DeepSeek**　如果凭据只保存在本机 `.env`，需在启动时显式加载。若该文件不存在，可从[空白模板](../.env.example)复制。只在本机副本中填入自己的 `DEEPSEEK_API_KEY`。其余字段留空时，程序使用默认官方地址和模型。不要覆盖现有配置，也不要编辑模板。
 
 ```sh
 uv run --locked --env-file .env streamlit run workbench.py
@@ -53,7 +53,7 @@ LP5 的物理单位和设备标定信息不足。格式相同并不说明采样�
 
 工作台的 JSON 下载仅含运行号、时间、数据来源、版本、规划与调用摘要、尝试次数、核验状态和耗时。省略问题与回答原文、文件名、波形、可复用引用和密钥。它用于核对执行过程，无法单独还原一次对话。下载文件由使用者保管，分享前仍需复查。
 
-可选接口由 `LLM_BASE_URL` 和 `LLM_MODEL` 指定。仅允许官方 DeepSeek 地址或回环地址。DeepSeek 使用本机 `DEEPSEEK_API_KEY`，只在有权限和预算时启用。本机兼容服务示例见 [local.env.example](../local.env.example)。改变配置后重启服务。不要将凭据放入问题、终端参数或截图。
+可选接口由 `LLM_BASE_URL` 和 `LLM_MODEL` 指定。仅允许官方 DeepSeek 地址或回环地址。DeepSeek 使用本机 `DEEPSEEK_API_KEY`，只在有权限和预算时启用。使用本机兼容服务时，请将[空白模板](../local.env.example)复制到尚不存在的 `.env.local`，在副本中填写本机回环服务地址和模型名，用 `--env-file .env.local` 启动。改变配置后重启服务。不要将凭据放入问题、终端参数或截图。
 
 `artifacts/workbench-v11/` 由本机离线生成。只使用仓库内开发材料。正式模型和配置对照 [v0.5 凭证](../experiments/v05/refit.json)。两套模型在加载前均校验固定摘要，严禁下载或替换为来源不明的序列化文件。若校验不符，停止应用并在干净发行目录核对 Python、依赖锁和平台，重新运行准备命令。不能绕开摘要检查。
 

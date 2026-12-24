@@ -1,10 +1,10 @@
 # 力迹 ForceTrace
 
-[English](README.en.md) · [发行说明](CHANGELOG.md) · [实验结果](experiments/v05/README.md) · [数据与许可](data/README.md) · [引用](CITATION.cff)
+[English](README.en.md) · [发行说明](CHANGELOG.md) · [实验结果](experiments/v05/README.md) · [数据与许可](data/README.md) · [引用](CITATION.cff) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
 
 力迹帮助研究者复盘机器人持件运动时已经发生的告警。用户用中文指定事件，系统读取授权范围内的力和力矩信号，调用本地随机森林，展示波形、分类依据、证据编号和需要复核的地方。它只处理检测后的离线记录，不接入机械臂控制器，也不能预测故障或决定是否复机。
 
-**v1.1.1**　[正式工作台](workbench.py) · [运行与验收](docs/WORKBENCH.md) · [六张研究图](experiments/v11/README.md) · [下载发行版](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.1)
+**v1.1.2**　[正式工作台](workbench.py) · [运行与验收](docs/WORKBENCH.md) · [六张研究图](experiments/v11/README.md) · [下载发行版](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.2) · [Apache-2.0](LICENSE)
 
 ![使用 128 条记录训练的正式模型复盘一条训练记录](docs/figures/workbench.png)
 
@@ -20,10 +20,10 @@
 
 ## 1　启动工作台
 
-需要仓库读取权限。可下载 [v1.1.1 的源码附件](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.1)并解压，或用 Git 克隆。安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。解压用户进入含 `pyproject.toml` 的目录，从 `uv sync` 开始。
+从公开发行页下载 [v1.1.2 的源码附件](https://github.com/chenyl-cloud/ForceTrace/releases/tag/v1.1.2)并解压，或用 Git 克隆。两种方式均可匿名使用。安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)。解压用户进入含 `pyproject.toml` 的目录，从 `uv sync` 开始。
 
 ```sh
-git clone --branch v1.1.1 --depth 1 https://github.com/chenyl-cloud/ForceTrace.git
+git clone --branch v1.1.2 --depth 1 https://github.com/chenyl-cloud/ForceTrace.git
 cd ForceTrace
 uv sync --locked
 uv run --locked python -m forcetrace.workbench.prepare
@@ -51,7 +51,7 @@ uv run --locked streamlit run workbench.py
 
 ## 3　可选的大模型调度
 
-如需用 DeepSeek 处理内置记录，先检查本机是否已有 `.env`。仅在没有该文件时，从 [.env.example](.env.example) 复制一份，凭据只在本机填写。使用官方地址和配置中的模型，运行下列命令。
+默认离线复盘和研究复核均无需 API 密钥。若要用 DeepSeek 处理内置记录，请使用自己的账户。先检查本机是否已有 `.env`，仅在文件不存在时将[空白模板](.env.example)复制为 `.env`。只在本机副本中填写 `DEEPSEEK_API_KEY`。其余字段留空可使用程序默认的官方接口及模型，也可在本机指定可用模型。请勿改写模板或提交自己的配置。
 
 ```sh
 uv run --locked --env-file .env streamlit run workbench.py
@@ -61,7 +61,7 @@ uv run --locked --env-file .env streamlit run workbench.py
 
 查询分级规则时，工作台先核对资料来源、证据编号、门槛方向和评测状态。首稿有误时允许一次仅使用已有证据的修正。规则问答展示本次核验过的资料卡正文。事件复盘仍根据当前窗口的分类和证据作答。[修复与验收说明](docs/WORKBENCH.md)列出了验证边界。
 
-历史交互验证和 Qwen 回放仍使用 `app.py`。它和 `pyproject.toml` 的 v0.4.0 标识属于冻结程序，v0.5 为独立实验编号，v1.1.1 为软件发行与新工作台版本。两条入口的日志、资料卡和页面时延不可混用。
+历史交互验证和 Qwen 回放仍使用 `app.py`。它和 `pyproject.toml` 的 v0.4.0 标识属于冻结程序，v0.5 为独立实验编号，v1.1.2 为软件发行与新工作台版本。两条入口的日志、资料卡和页面时延不可混用。
 
 ## 4　离线复现与核查
 
@@ -95,4 +95,8 @@ uv run --locked --env-file .env streamlit run workbench.py
 | 大模型实际工作方式 | [系统提示](forcetrace/system.txt)　[模型适配](forcetrace/backend.py)　[多步调用](forcetrace/agent.py)　[按轮授权](forcetrace/scope.py)　[执行器](forcetrace/session.py)　[核验器](forcetrace/verifier.py) |
 | 验证与记录 | [开发验收](docs/ACCEPTANCE.md)　[自动化测试](tests/)　[AI 辅助规范](AI_POLICY.md)　[编程助手说明](AGENTS.md) |
 
-引用及许可见 [CITATION.cff](CITATION.cff)、[LICENSE](LICENSE) 和[数据署名](data/README.md)。维护问题请附脱敏的开发样例与复现步骤，提交至 [Issues](https://github.com/chenyl-cloud/ForceTrace/issues)。
+## 6　许可、引用和反馈
+
+从 v1.1.2 起，本项目的原创代码与文档采用 [Apache-2.0](LICENSE)。UCI 原数据和随附的开发子集按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 分享。数据来源、去重和划分见[数据说明](data/README.md)与 [NOTICE](NOTICE)。请分别引用[软件发行版](CITATION.cff)和[原始数据集](https://doi.org/10.24432/C5M89N)。历史标签保留各自的许可文件。
+
+普通问题可按[贡献指南](CONTRIBUTING.md)使用合成样例提交 [Issue](https://github.com/chenyl-cloud/ForceTrace/issues)。涉及凭据、隐私或安全漏洞时，请按[安全说明](SECURITY.md)私下报告。
